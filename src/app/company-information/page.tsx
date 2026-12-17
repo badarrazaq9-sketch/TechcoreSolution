@@ -1,17 +1,65 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageIntro } from "@/components/site/SiteChrome";
 import { site } from "@/lib/site";
-export const metadata: Metadata={title:"Company information",description:"Company and contact information for CoreTechSolution Ltd.",alternates:{canonical:"/company-information"}};
-export default function CompanyInformation(){return <main className="page-shell">
- <PageIntro eyebrow="Company information" title="Who you are contracting with."><p>This page identifies the business behind coretechsolution.site and the contact route for sales, support, billing and policy questions.</p></PageIntro>
- <table className="table"><tbody>
- <tr><th>Legal / trading name</th><td>{site.legalName}</td></tr>
- <tr><th>Website</th><td>{site.url}</td></tr>
- <tr><th>Address</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}</td></tr>
- <tr><th>Email</th><td><a href={`mailto:${site.email}`}>{site.email}</a></td></tr>
- <tr><th>Phone</th><td><a href={site.phoneHref}>{site.phoneDisplay}</a></td></tr>
- <tr><th>Services</th><td>Web development, custom software, AI and business automation, maintenance and support.</td></tr>
- <tr><th>Company registration</th><td>Registration details will be shown here once confirmed for publication. Do not rely on any other company number shown on older copied pages.</td></tr>
- </tbody></table>
- <section className="notice" style={{marginTop:"3rem"}}><h2>Merchant and invoice identity</h2><p>Invoices, payment requests and support replies should identify {site.legalName}, the service purchased, the amount, currency, due date and this website. If a payment request does not match your written agreement, contact us before paying.</p></section>
-</main>}
+
+export const metadata: Metadata = {
+  title: "Company information",
+  description: "Business model, company identity, address, support contact and payment information for CoreTechSolution Ltd.",
+  alternates: { canonical: "/company-information" },
+};
+
+export default function CompanyInformation() {
+  return (
+    <main className="page-shell">
+      <PageIntro eyebrow="Company information" title="Who you are contracting with.">
+        <p>
+          CoreTechSolution Ltd is a United Kingdom digital services business. We plan, build and support
+          websites, custom software, AI and business automation, and maintenance services for business
+          clients. We sell services scoped in a written proposal or agreement and deliver them online.
+          We do not sell physical goods through this website.
+        </p>
+      </PageIntro>
+
+      <table className="table"><tbody>
+        <tr><th>Business name</th><td>{site.legalName}</td></tr>
+        <tr><th>Website</th><td>{site.url}</td></tr>
+        <tr><th>Business model</th><td>Digital services sold by written proposal, statement of work or support plan. Prices, milestones, delivery dates and acceptance criteria are confirmed before payment is requested.</td></tr>
+        <tr><th>Services</th><td>Web development, custom software, AI and business automation, maintenance and support.</td></tr>
+        <tr><th>Delivery</th><td>Online delivery, such as a live website, software release, automation workflow, documentation, report or support activity. No physical shipping.</td></tr>
+        <tr><th>Address</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}</td></tr>
+        <tr><th>Support email</th><td><a href={`mailto:${site.email}`}>{site.email}</a></td></tr>
+        <tr><th>Telephone</th><td><a href={site.phoneHref}>{site.phoneDisplay}</a></td></tr>
+        <tr><th>Support hours</th><td>Monday to Friday, excluding United Kingdom public holidays. We aim to acknowledge sales, support, billing, cancellation and refund messages within 2 business days.</td></tr>
+        <tr><th>Company registration</th><td>Exact registration details will be published here once confirmed for publication. No company number is stated on this page until it has been verified, and no number from an older copied page should be relied on.</td></tr>
+      </tbody></table>
+
+      <section className="split" style={{ marginTop: "4rem" }}>
+        <div><h2>How buying works</h2></div>
+        <ul className="checklist">
+          <li>We discuss the outcome, scope, constraints and deadline.</li>
+          <li>You receive a written proposal with deliverables, exclusions, price, currency, taxes, milestones and target dates.</li>
+          <li>Work starts after acceptance and any agreed deposit or first milestone payment.</li>
+          <li>Delivery is reviewed against written acceptance criteria.</li>
+          <li>Support after launch follows the agreed defect period or support plan.</li>
+        </ul>
+      </section>
+
+      <section className="notice" style={{ marginTop: "3rem" }}>
+        <h2>Merchant, invoice and payment identity</h2>
+        <p>
+          Invoices and payment requests should identify {site.legalName}, this website, the service purchased,
+          invoice number, amount, currency, taxes where applicable and due date. Payment may be requested by
+          bank transfer, card or PayPal where that method is offered on the invoice. Card and bank credentials
+          are entered with the payment provider or your bank, not sent to us by email. If a payment request,
+          statement descriptor or sender does not match your written agreement, contact {site.email} before paying.
+        </p>
+        <p>
+          Read our <Link href="/pricing">pricing</Link>, <Link href="/delivery-policy">service delivery policy</Link>,{" "}
+          <Link href="/refund-policy">refund policy</Link>, <Link href="/cancellation-policy">cancellation policy</Link>,{" "}
+          <Link href="/terms-of-service">terms of service</Link> and <Link href="/privacy-policy">privacy policy</Link>.
+        </p>
+      </section>
+    </main>
+  );
+}

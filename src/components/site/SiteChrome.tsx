@@ -53,7 +53,7 @@ export function Footer() {
           <h2>Contact</h2>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.phoneHref}>{site.phoneDisplay}</a>
-          <p>Please include your project goal and preferred reply method.</p>
+          <p>Support hours: Monday to Friday, excluding United Kingdom public holidays. We aim to acknowledge messages within 2 business days.</p>
         </div>
       </div>
       <div className="footer-base">
@@ -77,7 +77,7 @@ export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title
 export function PolicyPage({ title, intro, sections }: { title: string; intro: string; sections: [string, string[]][] }) {
   return (
     <main className="page-shell policy">
-      <PageIntro eyebrow="CoreTechSolution Ltd" title={title}><p>{intro}</p><p className="updated">Last updated: 16 December 2026</p></PageIntro>
+      <PageIntro eyebrow="CoreTechSolution Ltd" title={title}><p>{intro}</p><p className="updated">Last updated: 18 December 2026</p></PageIntro>
       {sections.map(([heading, paragraphs]) => (
         <section key={heading}>
           <h2>{heading}</h2>
@@ -86,7 +86,13 @@ export function PolicyPage({ title, intro, sections }: { title: string; intro: s
       ))}
       <section className="notice">
         <h2>Questions about this policy</h2>
-        <p>Contact {site.legalName} at <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phoneDisplay}. Our address is {site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}.</p>
+        <p>Contact {site.legalName} at <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={site.phoneHref}>{site.phoneDisplay}</a>. Our address is {site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}. We aim to acknowledge policy, billing, cancellation and refund messages within 2 business days.</p>
+        <p>
+          Related pages: <Link href="/company-information">Company information</Link> · <Link href="/pricing">Pricing</Link> ·{" "}
+          <Link href="/delivery-policy">Service delivery</Link> · <Link href="/refund-policy">Refunds</Link> ·{" "}
+          <Link href="/cancellation-policy">Cancellation</Link> · <Link href="/terms-of-service">Terms</Link> ·{" "}
+          <Link href="/privacy-policy">Privacy</Link> · <Link href="/cookie-policy">Cookies</Link>
+        </p>
       </section>
     </main>
   );
