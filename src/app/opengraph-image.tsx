@@ -1,0 +1,3 @@
+import { ImageResponse } from "next/og";
+export const size={width:1200,height:630}; export const contentType="image/png";
+export default function Image(){return new ImageResponse(<div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",justifyContent:"center",padding:80,background:"#f7f3ea",color:"#17201e",fontFamily:"Georgia"}}><div style={{fontSize:34,color:"#0d4f4a",fontWeight:700}}>CORETECHSOLUTION LTD</div><div style={{fontSize:76,lineHeight:1.05,marginTop:28}}>Practical software, clear scope, accountable delivery.</div><div style={{fontSize:30,marginTop:36,color:"#5d6864"}}>coretechsolution.site</div></div>,size)}

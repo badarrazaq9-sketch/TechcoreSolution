@@ -1,0 +1,93 @@
+import Link from "next/link";
+import { site } from "@/lib/site";
+
+const nav = [
+  ["Services", "/services"],
+  ["Work", "/work"],
+  ["Pricing", "/pricing"],
+  ["About", "/about"],
+  ["Contact", "/contact"],
+];
+
+export function Header() {
+  return (
+    <header className="site-header">
+      <Link className="brand" href="/" aria-label="CoreTechSolution home">
+        <span className="brand-mark" aria-hidden="true">CT</span>
+        <span>CoreTech<strong>Solution</strong><small>Limited company</small></span>
+      </Link>
+      <nav aria-label="Main navigation">
+        {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+      </nav>
+      <Link className="button button-small" href="/contact">Start a project</Link>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-grid">
+        <div>
+          <p className="footer-brand">{site.legalName}</p>
+          <p>{site.description}</p>
+          <p>{site.address.street}<br />{site.address.locality}, {site.address.region} {site.address.postcode}<br />{site.address.country}</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <Link href="/about">About</Link>
+          <Link href="/company-information">Company information</Link>
+          <Link href="/pricing">Pricing</Link>
+          <Link href="/contact">Contact</Link>
+        </div>
+        <div>
+          <h2>Policies</h2>
+          <Link href="/refund-policy">Refund policy</Link>
+          <Link href="/cancellation-policy">Cancellation policy</Link>
+          <Link href="/delivery-policy">Service delivery</Link>
+          <Link href="/privacy-policy">Privacy policy</Link>
+          <Link href="/terms-of-service">Terms of service</Link>
+          <Link href="/cookie-policy">Cookie policy</Link>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.phoneHref}>{site.phoneDisplay}</a>
+          <p>Please include your project goal and preferred reply method.</p>
+        </div>
+      </div>
+      <div className="footer-base">
+        <span>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</span>
+        <span>coretechsolution.site</span>
+      </div>
+    </footer>
+  );
+}
+
+export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
+  return (
+    <section className="page-intro">
+      <p className="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <div className="lead">{children}</div>
+    </section>
+  );
+}
+
+export function PolicyPage({ title, intro, sections }: { title: string; intro: string; sections: [string, string[]][] }) {
+  return (
+    <main className="page-shell policy">
+      <PageIntro eyebrow="CoreTechSolution Ltd" title={title}><p>{intro}</p><p className="updated">Last updated: 16 December 2026</p></PageIntro>
+      {sections.map(([heading, paragraphs]) => (
+        <section key={heading}>
+          <h2>{heading}</h2>
+          {paragraphs.map((p) => <p key={p}>{p}</p>)}
+        </section>
+      ))}
+      <section className="notice">
+        <h2>Questions about this policy</h2>
+        <p>Contact {site.legalName} at <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phoneDisplay}. Our address is {site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}.</p>
+      </section>
+    </main>
+  );
+}

@@ -1,31 +1,6 @@
-// app/sitemap.ts
 import type { MetadataRoute } from "next";
-
+import { services, site } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://techcoresolution.com";
-
-  const routes = [
-    "",
-    "/about",
-    "/services",
-    "/services/web-development",
-    "/services/ui-ux-design",
-    "/services/ai-integration",
-    "/services/cloud-solutions",
-    "/services/cybersecurity",
-    "/portfolio",
-    "/contact",
-    "/privacy-policy",
-    "/terms-of-service",
-    "/cookie-policy",
-    "/gdpr",
-    "/licenses",
-  ];
-
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : 0.8,
-  }));
+  const paths = ["", "/about", "/services", ...services.map(s=>`/services/${s.slug}`), "/work", "/pricing", "/contact", "/company-information", "/refund-policy", "/cancellation-policy", "/delivery-policy", "/privacy-policy", "/terms-of-service", "/cookie-policy"];
+  return paths.map(path=>({ url: `${site.url}${path}`, lastModified: new Date("2026-12-16"), changeFrequency: path===""?"weekly":"monthly", priority: path===""?1:path.startsWith("/services")?0.8:0.6 }));
 }
