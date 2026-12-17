@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { MAX_PAYLOAD_BYTES, isAllowedOrigin, logBotTrap, payloadTooLarge } from "@/lib/security";
 
 const attempts = new Map<string, number[]>();
 const WINDOW_MS = 60 * 60 * 1000;
@@ -9,6 +10,14 @@ function clean(value: unknown, max: number) {
 }
 
 export async function POST(request: Request) {
+  if (payloadTooLarge(request)) {
+    logBotTrap("contact", request, "oversized-payload");
+    return NextResponse.json({ error: "Request too large." }, { status: 413 });
+  }
+  if (!isAllowedOrigin(request)) {
+    logBotTrap("contact", request, "bad-origin");
+    return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+  }
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const now = Date.now();
   const recent = (attempts.get(ip) || []).filter((t) => now - t < WINDOW_MS);
@@ -16,8 +25,18 @@ export async function POST(request: Request) {
   attempts.set(ip, [...recent, now]);
 
   let body: Record<string, unknown>;
-  try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid enquiry." }, { status: 400 }); }
-  if (clean(body.website, 100)) return NextResponse.json({ ok: true });
+  try {
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).length > MAX_PAYLOAD_BYTES) {
+      logBotTrap("contact", request, "oversized-payload");
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+    body = JSON.parse(raw);
+  } catch { return NextResponse.json({ error: "Invalid enquiry." }, { status: 400 }); }
+  if (clean(body.website, 100)) {
+    logBotTrap("contact", request, "honeypot");
+    return NextResponse.json({ ok: true });
+  }
 
   const enquiry = {
     name: clean(body.name, 100),
