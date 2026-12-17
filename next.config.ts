@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
       { source: "/portfolio", destination: "/work", permanent: true },
       { source: "/gdpr", destination: "/privacy-policy", permanent: true },
       { source: "/licenses", destination: "/company-information", permanent: true },
+      { source: "/service-delivery-policy", destination: "/delivery-policy", permanent: true },
+      { source: "/terms", destination: "/terms-of-service", permanent: true },
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
     ];
   },
 };
