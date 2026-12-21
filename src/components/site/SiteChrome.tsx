@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -13,8 +14,7 @@ export function Header() {
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label="CoreTechSolution home">
-        <span className="brand-mark" aria-hidden="true">CT</span>
-        <span>CoreTech<strong>Solution</strong><small>Limited company</small></span>
+        <Image className="brand-logo" src="/logo.svg" alt="CoreTechSolution Ltd" width={276} height={48} priority />
       </Link>
       <nav aria-label="Main navigation">
         {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
@@ -29,8 +29,9 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-grid">
         <div>
-          <p className="footer-brand">{site.legalName}</p>
+          <Image className="footer-logo" src="/logo-dark.svg" alt="CoreTechSolution Ltd" width={322} height={56} />
           <p>{site.description}</p>
+          <p>Payments for <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> projects are processed by CoreTechSolution Ltd.</p>
           <p>{site.address.street}<br />{site.address.locality}, {site.address.region} {site.address.postcode}<br />{site.address.country}</p>
         </div>
         <div>
