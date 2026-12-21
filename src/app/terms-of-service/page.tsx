@@ -3,8 +3,15 @@ import { PolicyPage } from "@/components/site/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Terms of service",
-  description: "General terms for buying digital services from CoreTechSolution Ltd, including ordering, payment, delivery, intellectual property and liability.",
+  description: "Terms of service of CoreTechSolution Ltd: general terms for buying digital services, including ordering, payment, delivery, intellectual property and liability.",
   alternates: { canonical: "/terms-of-service" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website", locale: "en_GB", url: "/terms-of-service", siteName: "CoreTechSolution Ltd",
+    title: "Terms of service | CoreTechSolution Ltd",
+    description: "General terms for buying digital services from CoreTechSolution Ltd, including ordering, payment, delivery, intellectual property and liability.",
+  },
+  twitter: { card: "summary", title: "Terms of service | CoreTechSolution Ltd", description: "General terms for buying digital services from CoreTechSolution Ltd." },
 };
 
 const sections: [string, string[]][] = [
