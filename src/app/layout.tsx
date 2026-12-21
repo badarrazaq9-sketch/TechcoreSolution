@@ -24,7 +24,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "CoreTechSolution Ltd", description: site.description, images: ["/opengraph-image"] },
   robots: { index: true, follow: true },
   verification: googleVerification ? { google: googleVerification } : undefined,
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=20261222", sizes: "any" },
+      { url: "/icon.svg?v=20261222", type: "image/svg+xml" },
+      { url: "/icon?v=20261222", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon?v=20261222", type: "image/png", sizes: "180x180" }],
+    shortcut: "/favicon.ico?v=20261222",
+  },
   manifest: "/manifest.webmanifest",
 };
 
