@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-display" });
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "4Tte3TwfZgIFMhox4oVzHcXpbIKBA2rapainBSqHQKQ";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

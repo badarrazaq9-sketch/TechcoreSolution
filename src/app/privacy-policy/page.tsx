@@ -3,8 +3,15 @@ import { PolicyPage } from "@/components/site/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How CoreTechSolution Ltd collects, uses, shares, retains and protects personal information, and how to exercise privacy rights.",
+  description: "Privacy policy of CoreTechSolution Ltd: how we collect, use, share, retain and protect personal information, and how to exercise your privacy rights.",
   alternates: { canonical: "/privacy-policy" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website", locale: "en_GB", url: "/privacy-policy", siteName: "CoreTechSolution Ltd",
+    title: "Privacy policy | CoreTechSolution Ltd",
+    description: "How CoreTechSolution Ltd collects, uses, shares, retains and protects personal information, and how to exercise privacy rights.",
+  },
+  twitter: { card: "summary", title: "Privacy policy | CoreTechSolution Ltd", description: "How CoreTechSolution Ltd handles personal information and privacy rights." },
 };
 
 const sections: [string, string[]][] = [
