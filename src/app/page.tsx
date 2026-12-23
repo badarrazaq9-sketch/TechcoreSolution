@@ -15,6 +15,25 @@ export default function Home(){
    <div className="section-head"><p className="eyebrow">Services</p><h2>What we can build with you</h2><p className="lead">Focused services for businesses that need reliable digital systems without vague promises.</p></div>
    <div className="grid">{services.map((s,i)=><article className="card" key={s.slug}><span className="number">0{i+1}</span><h3>{s.title}</h3><p>{s.summary}</p><Link href={`/services/${s.slug}`}>Explore {s.title.toLowerCase()}</Link></article>)}</div>
   </section>
+  <section className="section brands-section">
+   <div className="section-head"><p className="eyebrow">Our brands</p><h2>One company, two specialist brands</h2><p className="lead">CORETECH SOLUTIONS LTD (company number 17242506) is the company behind our client brands. Contracts, invoices and payments are handled by CORETECH SOLUTIONS LTD, while each brand serves its own clients and market.</p></div>
+   <div className="brand-grid">
+    <article className="brand-card">
+     <p className="brand-market">United States</p>
+     <h3>DezignLoop</h3>
+     <p>Design and software for US businesses: websites, branding, e-commerce and marketing that turns visitors into enquiries.</p>
+     <a className="brand-link" href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">Visit DezignLoop <span aria-hidden="true">→</span></a>
+     <p className="brand-note">A brand of CORETECH SOLUTIONS LTD</p>
+    </article>
+    <article className="brand-card">
+     <p className="brand-market">United Kingdom</p>
+     <h3>TechCore Studio</h3>
+     <p>Software and technology for UK businesses: web applications, custom software, automation and ongoing technical support.</p>
+     <a className="brand-link" href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">Visit TechCore Studio <span aria-hidden="true">→</span></a>
+     <p className="brand-note">A brand of CORETECH SOLUTIONS LTD</p>
+    </article>
+   </div>
+  </section>
   <section className="band"><div className="section">
    <div className="section-head"><p className="eyebrow">Process</p><h2>From first call to supported launch</h2></div>
    <div className="process">{processSteps.map(([n,t,d])=><article key={n}><span className="number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div>
