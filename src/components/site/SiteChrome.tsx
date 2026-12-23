@@ -31,7 +31,7 @@ export function Footer() {
         <div>
           <Image className="footer-logo" src="/logo-dark.svg" alt="CoreTechSolution Ltd" width={322} height={56} />
           <p>{site.description}</p>
-          <p>Payments for <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> projects are processed by CoreTechSolution Ltd.</p>
+          <p>CoreTechSolution Ltd operates <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> and <a href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">TechCore Studio</a>. Payments for DezignLoop and TechCore Studio projects are processed by CoreTechSolution Ltd, so your card or bank statement may show CoreTechSolution Ltd.</p>
           <p>{site.address.street}<br />{site.address.locality}, {site.address.region} {site.address.postcode}<br />{site.address.country}</p>
         </div>
         <div>
@@ -40,6 +40,8 @@ export function Footer() {
           <Link href="/company-information">Company information</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/contact">Contact</Link>
+          <Link href="/complaint">Complaints</Link>
+          <Link href="/refund-request">Refund request</Link>
         </div>
         <div>
           <h2>Policies</h2>
