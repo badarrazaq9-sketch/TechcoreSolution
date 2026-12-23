@@ -1,6 +1,7 @@
 export const site = {
   name: "CoreTechSolution",
-  legalName: "CoreTechSolution Ltd",
+  legalName: "CORETECH SOLUTIONS LTD",
+  companyNumber: "17242506",
   url: "https://coretechsolution.site",
   whatsappHref: "https://wa.me/447828704078",
   phoneDisplay: "+44 7828 704078",

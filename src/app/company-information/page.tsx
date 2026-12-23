@@ -14,7 +14,7 @@ export default function CompanyInformation() {
     <main className="page-shell">
       <PageIntro eyebrow="Company information" title="Who you are contracting with.">
         <p>
-          CoreTechSolution Ltd is a United Kingdom digital services business. We plan, build and support
+          CORETECH SOLUTIONS LTD (company number 17242506) is a United Kingdom digital services business. We plan, build and support
           websites, custom software, AI and business automation, and maintenance services for business
           clients. We sell services scoped in a written proposal or agreement and deliver them online.
           We do not sell physical goods through this website.
@@ -22,15 +22,16 @@ export default function CompanyInformation() {
       </PageIntro>
 
       <table className="table"><tbody>
-        <tr><th>Business name</th><td>{site.legalName}</td></tr>
+        <tr><th>Legal name</th><td>{site.legalName}</td></tr>
+        <tr><th>Company number</th><td>{site.companyNumber}</td></tr>
         <tr><th>Website</th><td>{site.url}</td></tr>
         <tr><th>Business model</th><td>Digital services sold by written proposal, statement of work or support plan. Prices, milestones, delivery dates and acceptance criteria are confirmed before payment is requested.</td></tr>
         <tr><th>Services</th><td>Web development, custom software, AI and business automation, maintenance and support.</td></tr>
         <tr><th>Delivery</th><td>Online delivery, such as a live website, software release, automation workflow, documentation, report or support activity. No physical shipping.</td></tr>
-        <tr><th>Address</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}</td></tr>
+        <tr><th>Registered office</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}</td></tr>
         <tr><th>Telephone and WhatsApp</th><td><a href={site.phoneHref}>{site.phoneDisplay}</a> · <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a></td></tr>
         <tr><th>Support hours</th><td>Monday to Friday, excluding United Kingdom public holidays. We aim to acknowledge sales, support, billing, cancellation and refund messages within 2 business days.</td></tr>
-        <tr><th>Company registration</th><td>Exact registration details will be published here once confirmed for publication. No company number is stated on this page until it has been verified, and no number from an older copied page should be relied on.</td></tr>
+        <tr><th>Company registration</th><td>{site.legalName}, registered in the United Kingdom, company number {site.companyNumber}.</td></tr>
       </tbody></table>
 
       <section className="split" style={{ marginTop: "4rem" }}>
