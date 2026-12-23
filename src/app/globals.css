@@ -20,3 +20,23 @@
 .footer-help-actions{display:flex;flex-wrap:wrap;gap:.75rem}
 .button.secondary-light{background:transparent;color:#f7f3ea;border-color:#e5c47c}
 .button.secondary-light:hover{background:rgba(229,196,124,.15)}
+
+/* Compact hero + professional footer (2026-12-23) */
+.hero{padding:clamp(2rem,4vw,3.25rem) clamp(1rem,5vw,4rem);gap:2.5rem;align-items:center}
+.hero-copy{gap:1rem}
+.hero h1{font-size:clamp(2.35rem,4.6vw,4rem);max-width:13ch}
+.hero .lead{font-size:1.05rem;max-width:620px}
+.hero-panel{padding:1.5rem;border-radius:22px;box-shadow:10px 10px 0 #e5d7b8}
+.hero-panel h2{font-size:1.45rem;margin-bottom:.65rem}
+.hero-panel ul{gap:.45rem;font-size:.95rem}
+.site-footer{margin-top:3rem}
+.footer-help{padding:2rem clamp(1rem,5vw,4rem);border-bottom:1px solid #39423f}
+.footer-grid{padding:2.75rem clamp(1rem,5vw,4rem) 2.25rem;grid-template-columns:1.55fr .75fr .85fr .85fr 1fr;gap:2rem}
+.footer-grid p{color:#d8ddd9;font-size:.95rem}
+.footer-grid a{color:#f7f3ea;font-size:.95rem}
+.footer-support a{font-weight:800;color:#e5c47c}
+.footer-note{border-left:3px solid #e5c47c;padding-left:.85rem}
+.footer-base{max-width:1240px;margin:auto;font-size:.9rem}
+@media(max-width:1000px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}.footer-brand-col{grid-column:1/-1}}
+@media(max-width:900px){.hero{gap:1.5rem}.hero h1{max-width:16ch}}
+@media(max-width:560px){.hero{padding:1.75rem 1rem 2.25rem}.hero h1{font-size:2.25rem}.hero .lead{font-size:1rem}.hero-actions .button{flex:1}.footer-help{padding:1.75rem 1rem}.footer-help-actions .button{flex:1}.footer-grid{grid-template-columns:1fr 1fr;padding:2rem 1rem}.footer-brand-col{grid-column:1/-1}.footer-contact{grid-column:1/-1}}

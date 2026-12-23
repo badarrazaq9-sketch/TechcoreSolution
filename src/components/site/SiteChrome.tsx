@@ -52,10 +52,10 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-grid">
-        <div>
+        <div className="footer-brand-col">
           <Image className="footer-logo" src="/logo-dark.svg" alt="CoreTechSolution Ltd" width={322} height={56} />
           <p>{site.description}</p>
-          <p>CoreTechSolution Ltd operates <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> and <a href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">TechCore Studio</a>. Payments for DezignLoop and TechCore Studio projects are processed by CoreTechSolution Ltd, so your card or bank statement may show CoreTechSolution Ltd.</p>
+          <p className="footer-note">CoreTechSolution Ltd operates <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> and <a href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">TechCore Studio</a>. Payments for DezignLoop and TechCore Studio projects are processed by CoreTechSolution Ltd, so your card or bank statement may show CoreTechSolution Ltd.</p>
           <p>{site.address.street}<br />{site.address.locality}, {site.address.region} {site.address.postcode}<br />{site.address.country}</p>
         </div>
         <div>
@@ -63,9 +63,14 @@ export function Footer() {
           <Link href="/about">About</Link>
           <Link href="/company-information">Company information</Link>
           <Link href="/pricing">Pricing</Link>
-          <Link href="/contact">Contact</Link>
-          <Link href="/complaint">Complaints</Link>
-          <Link href="/refund-request">Refund request</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/work">Work</Link>
+        </div>
+        <div className="footer-support">
+          <h2>Support</h2>
+          <Link href="/contact">Contact us</Link>
+          <Link href="/complaint">Make a complaint</Link>
+          <Link href="/refund-request">Request a refund</Link>
         </div>
         <div>
           <h2>Policies</h2>
@@ -76,7 +81,7 @@ export function Footer() {
           <Link href="/terms-of-service">Terms of service</Link>
           <Link href="/cookie-policy">Cookie policy</Link>
         </div>
-        <div>
+        <div className="footer-contact">
           <h2>Contact</h2>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.phoneHref}>{site.phoneDisplay}</a>
