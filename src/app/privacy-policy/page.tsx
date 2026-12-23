@@ -18,7 +18,7 @@ const sections: [string, string[]][] = [
   [
     "1. Who is responsible",
     [
-      "CORETECH SOLUTIONS LTD (company number 17242506) operates coretechsolution.site and provides website development, custom software, AI and business automation, maintenance and support. For privacy questions or rights requests, use our contact form or write to 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. You may also call or WhatsApp +44 7828 704078."
+      "CORETECH SOLUTIONS LTD (company number 17242506) operates coretechsolution.site and provides website development, custom software, AI and business automation, maintenance and support. For privacy questions or rights requests, use our contact form or write to 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. You may also call or WhatsApp +44 7828 704078, or email support@coretechsolution.site."
     ]
   ],
   [

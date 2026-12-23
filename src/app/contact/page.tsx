@@ -23,6 +23,7 @@ export default function Contact() {
         <aside className="card">
           <h2>Direct contact</h2>
           <p><strong>Telephone and WhatsApp</strong><br /><a href={site.phoneHref}>{site.phoneDisplay}</a><br /><a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></p>
+          <p><strong>Email</strong><br /><a href={site.supportEmailHref}>{site.supportEmail}</a></p>
           <p><strong>Address</strong><br />{site.address.street}<br />{site.address.locality}, {site.address.region} {site.address.postcode}<br />{site.address.country}</p>
           <h2>What to include</h2>
           <p><strong>New project:</strong> business goal, must have features, existing systems, deadline and budget range if known.</p>

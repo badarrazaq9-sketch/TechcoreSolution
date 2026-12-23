@@ -29,6 +29,7 @@ export default function CompanyInformation() {
         <tr><th>Services</th><td>Web development, custom software, AI and business automation, maintenance and support.</td></tr>
         <tr><th>Delivery</th><td>Online delivery, such as a live website, software release, automation workflow, documentation, report or support activity. No physical shipping.</td></tr>
         <tr><th>Registered office</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}</td></tr>
+        <tr><th>Support email</th><td><a href={site.supportEmailHref}>{site.supportEmail}</a></td></tr>
         <tr><th>Telephone and WhatsApp</th><td><a href={site.phoneHref}>{site.phoneDisplay}</a> · <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a></td></tr>
         <tr><th>Support hours</th><td>Monday to Friday, excluding United Kingdom public holidays. We aim to acknowledge sales, support, billing, cancellation and refund messages within 2 business days.</td></tr>
         <tr><th>Company registration</th><td>{site.legalName}, registered in the United Kingdom, company number {site.companyNumber}.</td></tr>
@@ -52,7 +53,7 @@ export default function CompanyInformation() {
           invoice number, amount, currency, taxes where applicable and due date. Payment may be requested by
           bank transfer, card or PayPal where that method is offered on the invoice. Card and bank credentials
           are entered with the payment provider or your bank, not sent to us by email. If a payment request,
-          statement descriptor or sender does not match your written agreement, contact us through our contact form or WhatsApp before paying.
+          statement descriptor or sender does not match your written agreement, email support@coretechsolution.site, use our contact form or WhatsApp before paying.
         </p>
         <p>
           Read our <Link href="/pricing">pricing</Link>, <Link href="/delivery-policy">service delivery policy</Link>,{" "}

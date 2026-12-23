@@ -65,7 +65,7 @@ const sections: [string, string[]][] = [
   [
     "10. Support contact and response targets",
     [
-      "For delivery or support questions, use our contact form or call or WhatsApp +44 7828 704078. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. We aim to acknowledge support and billing messages within 2 business days, Monday to Friday excluding United Kingdom public holidays. Resolution time depends on severity, access and third party systems, and any service level in your signed support plan applies."
+      "For delivery or support questions, use our contact form or call or WhatsApp +44 7828 704078, or email support@coretechsolution.site. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. We aim to acknowledge support and billing messages within 2 business days, Monday to Friday excluding United Kingdom public holidays. Resolution time depends on severity, access and third party systems, and any service level in your signed support plan applies."
     ]
   ],
   [
