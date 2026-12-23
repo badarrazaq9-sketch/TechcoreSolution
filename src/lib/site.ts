@@ -6,6 +6,8 @@ export const site = {
   whatsappHref: "https://wa.me/447828704078",
   phoneDisplay: "+44 7828 704078",
   phoneHref: "tel:+447828704078",
+  supportEmail: "support@coretechsolution.site",
+  supportEmailHref: "mailto:support@coretechsolution.site",
   address: {
     street: "82a James Carter Road",
     locality: "Mildenhall",

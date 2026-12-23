@@ -47,7 +47,7 @@ const sections: [string, string[]][] = [
   [
     "7. Contact and updates",
     [
-      "Questions about cookies can be sent through our contact form or WhatsApp on +44 7828 704078. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom and our telephone and WhatsApp number is +44 7828 704078. We may update this policy when tools or legal requirements change. The date at the top shows the latest version."
+      "Questions about cookies can be sent through our contact form or WhatsApp on +44 7828 704078, or email support@coretechsolution.site. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom and our telephone and WhatsApp number is +44 7828 704078. We may update this policy when tools or legal requirements change. The date at the top shows the latest version."
     ]
   ]
 ];

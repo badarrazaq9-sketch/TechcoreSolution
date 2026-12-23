@@ -20,6 +20,35 @@ export default function Pricing() {
         </p>
       </PageIntro>
 
+
+      <section style={{ marginTop: "2rem" }}>
+        <h2>Indicative price ranges (GBP)</h2>
+        <p>
+          The ranges below are indicative only, to help you budget. Your final price is confirmed in a written
+          proposal based on scope, and no payment is requested until you accept it. Prices exclude VAT; VAT,
+          where applicable, is shown separately on the invoice.
+        </p>
+      </section>
+
+      <table className="table">
+        <thead><tr><th>Service</th><th>Indicative range</th><th>Typical payment structure</th></tr></thead>
+        <tbody>
+          <tr><td>Discovery and scoping</td><td>£250 – £750 fixed fee</td><td>Payable in advance; credited against a larger project where stated in the proposal</td></tr>
+          <tr><td>Business website</td><td>£1,500 – £5,000</td><td>30% deposit to start, 40% at agreed mid milestone, 30% on launch</td></tr>
+          <tr><td>E-commerce website</td><td>£3,000 – £8,000</td><td>30% deposit, milestone payments, balance on launch</td></tr>
+          <tr><td>Custom software / web application</td><td>£5,000 – £25,000+ by stage</td><td>Stage-by-stage fixed prices, each stage invoiced before it begins</td></tr>
+          <tr><td>AI and business automation</td><td>£1,500 – £10,000</td><td>30% deposit, balance on tested delivery</td></tr>
+          <tr><td>SEO</td><td>£500 – £1,500 per month</td><td>Monthly in advance, no long lock-in; cancel with written notice</td></tr>
+          <tr><td>Maintenance and support</td><td>£99 – £499 per month</td><td>Monthly in advance; cancel with written notice</td></tr>
+        </tbody>
+      </table>
+
+      <p style={{ marginTop: "1rem" }}>
+        Small projects may be split 50% to start and 50% on completion. Larger projects are split into
+        milestones so you never pay for the whole project upfront. Card payments are processed by
+        CORETECH SOLUTIONS LTD and may appear on your statement as CORETECH SOLUTIONS LTD.
+      </p>
+
       <table className="table">
         <thead><tr><th>Engagement</th><th>How it is priced</th><th>What you receive before payment</th></tr></thead>
         <tbody>
@@ -57,7 +86,7 @@ export default function Pricing() {
             payment to the original payment method and bank posting time are explained in our{" "}
             <Link href="/refund-policy">refund policy</Link>.
           </p>
-          <p>For billing questions, use our contact form with your invoice number or call or WhatsApp +44 7828 704078.</p>
+          <p>For billing questions, email support@coretechsolution.site with your invoice number, use our contact form, or call or WhatsApp +44 7828 704078.</p>
         </div>
       </section>
 

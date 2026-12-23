@@ -17,7 +17,7 @@ const sections: [string, string[]][] = [
   [
     "2. How to cancel",
     [
-      "Use our contact form at coretechsolution.site/contact for a cancellation request. Include your name, company, project name, invoice or agreement reference, the service or milestone you want to cancel and the date from which you want cancellation to apply. You may call +44 7828 704078 to alert us, but cancellation must be confirmed in writing so both parties have a record. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom."
+      "Use our contact form at coretechsolution.site/contact for a cancellation request. Include your name, company, project name, invoice or agreement reference, the service or milestone you want to cancel and the date from which you want cancellation to apply. You may call +44 7828 704078, or email support@coretechsolution.site to alert us, but cancellation must be confirmed in writing so both parties have a record. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom."
     ]
   ],
   [
