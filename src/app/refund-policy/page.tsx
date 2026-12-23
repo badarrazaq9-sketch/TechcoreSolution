@@ -11,7 +11,7 @@ const sections: [string, string[]][] = [
   [
     "1. What we sell",
     [
-      "CoreTechSolution Ltd provides website development, custom software, AI and business automation, maintenance and support. Services are scoped and priced in a written proposal or agreement before payment is requested. Delivery is digital, for example a live website, software release, automation workflow, documentation, report or support activity. There are no physical goods to return."
+      "CORETECH SOLUTIONS LTD (company number 17242506) provides website development, custom software, AI and business automation, maintenance and support. Services are scoped and priced in a written proposal or agreement before payment is requested. Delivery is digital, for example a live website, software release, automation workflow, documentation, report or support activity. There are no physical goods to return."
     ]
   ],
   [
