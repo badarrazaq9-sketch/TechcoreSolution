@@ -28,7 +28,7 @@ export default function Complaint() {
           <p><strong>Please include:</strong> the brand you dealt with, your project or invoice reference if you have one, what happened, and the outcome you are looking for.</p>
           <p>For billing questions see our <Link href="/refund-policy">refund policy</Link>. To request a refund, use the <Link href="/refund-request">refund request form</Link>.</p>
           <p>Please do not send passwords, one time codes or full payment card details through this form.</p>
-          <p><strong>Prefer email?</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p><strong>Prefer WhatsApp?</strong><br /><a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">Message {site.phoneDisplay} on WhatsApp</a></p>
         </aside>
         <SubmissionForm kind="complaint" />
       </div>

@@ -21,7 +21,7 @@ export default function Home(){
   </div></section>
   <section className="section split">
    <div><p className="eyebrow">Company</p><h2>A limited company you can contact directly</h2></div>
-   <div><p className="lead">{site.legalName} operates from {site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}. Contact us at {site.email} or {site.phoneDisplay}.</p><p style={{marginTop:"1rem"}}><Link className="button secondary" href="/company-information">Company information</Link></p></div>
+   <div><p className="lead">{site.legalName} operates from {site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}. Call or WhatsApp {site.phoneDisplay}, or use our contact form.</p><p style={{marginTop:"1rem"}}><Link className="button secondary" href="/company-information">Company information</Link></p></div>
   </section>
  </main>
 }

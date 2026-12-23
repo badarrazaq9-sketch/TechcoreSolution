@@ -59,13 +59,13 @@ const sections: [string, string[]][] = [
   [
     "9. Defect support after delivery",
     [
-      "Unless your agreement states a longer period, report defects in the delivered scope within 30 calendar days after final delivery or launch. Email hello@coretechsolution.site with the project or invoice reference, page or workflow, steps to reproduce the issue, expected result, actual result and screenshots where safe. We will investigate and correct a defect that is within the agreed scope. Ongoing changes, monitoring and support after that period require a support plan or new written quote."
+      "Unless your agreement states a longer period, report defects in the delivered scope within 30 calendar days after final delivery or launch. Use our contact form with the project or invoice reference, page or workflow, steps to reproduce the issue, expected result, actual result and screenshots where safe. We will investigate and correct a defect that is within the agreed scope. Ongoing changes, monitoring and support after that period require a support plan or new written quote."
     ]
   ],
   [
     "10. Support contact and response targets",
     [
-      "For delivery or support questions, email hello@coretechsolution.site or call +44 7828 704078. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. We aim to acknowledge support and billing messages within 2 business days, Monday to Friday excluding United Kingdom public holidays. Resolution time depends on severity, access and third party systems, and any service level in your signed support plan applies."
+      "For delivery or support questions, use our contact form or call or WhatsApp +44 7828 704078. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. We aim to acknowledge support and billing messages within 2 business days, Monday to Friday excluding United Kingdom public holidays. Resolution time depends on severity, access and third party systems, and any service level in your signed support plan applies."
     ]
   ],
   [

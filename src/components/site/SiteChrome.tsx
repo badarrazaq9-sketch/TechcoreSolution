@@ -33,6 +33,7 @@ export function SupportBar() {
       <Link href="/contact">Contact us</Link>
       <Link href="/complaint">Make a complaint</Link>
       <Link href="/refund-request">Request a refund</Link>
+      <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay}</a>
     </div>
   );
 }
@@ -83,8 +84,8 @@ export function Footer() {
         </div>
         <div className="footer-contact">
           <h2>Contact</h2>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.phoneHref}>{site.phoneDisplay}</a>
+          <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
+          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay}</a>
           <p>Support hours: Monday to Friday, excluding United Kingdom public holidays. We aim to acknowledge messages within 2 business days.</p>
         </div>
       </div>
@@ -118,7 +119,7 @@ export function PolicyPage({ title, intro, sections }: { title: string; intro: s
       ))}
       <section className="notice">
         <h2>Questions about this policy</h2>
-        <p>Contact {site.legalName} at <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={site.phoneHref}>{site.phoneDisplay}</a>. Our address is {site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}. We aim to acknowledge policy, billing, cancellation and refund messages within 2 business days.</p>
+        <p>Contact {site.legalName} through our <Link href="/contact">contact form</Link>, or call or WhatsApp <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a>. Our address is {site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}. We aim to acknowledge policy, billing, cancellation and refund messages within 2 business days.</p>
         <p>
           Related pages: <Link href="/company-information">Company information</Link> · <Link href="/pricing">Pricing</Link> ·{" "}
           <Link href="/delivery-policy">Service delivery</Link> · <Link href="/refund-policy">Refunds</Link> ·{" "}
