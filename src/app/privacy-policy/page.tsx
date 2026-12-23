@@ -18,7 +18,7 @@ const sections: [string, string[]][] = [
   [
     "1. Who is responsible",
     [
-      "CoreTechSolution Ltd operates coretechsolution.site and provides website development, custom software, AI and business automation, maintenance and support. For privacy questions or rights requests, email hello@coretechsolution.site or write to 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. You may also call +44 7828 704078."
+      "CoreTechSolution Ltd operates coretechsolution.site and provides website development, custom software, AI and business automation, maintenance and support. For privacy questions or rights requests, use our contact form or write to 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. You may also call or WhatsApp +44 7828 704078."
     ]
   ],
   [
@@ -66,13 +66,13 @@ const sections: [string, string[]][] = [
   [
     "9. Security",
     [
-      "We use reasonable measures appropriate to the service, including access control, least privilege, strong authentication where available, software updates, backups, encrypted transport and careful handling of credentials. No system is completely secure. Tell us promptly at hello@coretechsolution.site if you suspect unauthorised access to project data or a message claiming to be from us."
+      "We use reasonable measures appropriate to the service, including access control, least privilege, strong authentication where available, software updates, backups, encrypted transport and careful handling of credentials. No system is completely secure. Tell us promptly through our contact form or WhatsApp if you suspect unauthorised access to project data or a message claiming to be from us."
     ]
   ],
   [
     "10. Your rights",
     [
-      "Depending on applicable law, you may ask for access, correction, deletion, restriction, portability or objection, and you may withdraw consent where consent is the basis. Email hello@coretechsolution.site with enough detail to identify the relevant records. We may verify your identity before acting. We aim to respond within 1 month, or explain if a lawful extension applies. You may complain to the United Kingdom Information Commissioner's Office, but please contact us first so we can try to resolve the issue."
+      "Depending on applicable law, you may ask for access, correction, deletion, restriction, portability or objection, and you may withdraw consent where consent is the basis. Use our contact form with enough detail to identify the relevant records. We may verify your identity before acting. We aim to respond within 1 month, or explain if a lawful extension applies. You may complain to the United Kingdom Information Commissioner's Office, but please contact us first so we can try to resolve the issue."
     ]
   ],
   [

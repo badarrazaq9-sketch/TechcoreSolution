@@ -44,7 +44,6 @@ const schema = {
   "@type": "ProfessionalService",
   name: site.legalName,
   url: site.url,
-  email: site.email,
   telephone: site.phoneDisplay,
   description: site.description,
   address: {

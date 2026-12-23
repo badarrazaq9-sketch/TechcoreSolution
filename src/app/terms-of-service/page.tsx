@@ -18,7 +18,7 @@ const sections: [string, string[]][] = [
   [
     "1. Who we are and what we sell",
     [
-      "CoreTechSolution Ltd operates coretechsolution.site from 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. Contact hello@coretechsolution.site or +44 7828 704078. We sell digital services: website development, custom software, AI and business automation, maintenance and support. We do not sell physical goods through this website."
+      "CoreTechSolution Ltd operates coretechsolution.site from 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom. Contact us through our contact form or call or WhatsApp +44 7828 704078. We sell digital services: website development, custom software, AI and business automation, maintenance and support. We do not sell physical goods through this website."
     ]
   ],
   [
@@ -90,7 +90,7 @@ const sections: [string, string[]][] = [
   [
     "13. Complaints and contact",
     [
-      "For a complaint, email hello@coretechsolution.site with your name, company, invoice or project reference and a clear description of the issue. We aim to acknowledge complaints within 2 business days and explain the next step. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom and our telephone number is +44 7828 704078."
+      "For a complaint, use our complaint form at coretechsolution.site/complaint with your name, company, invoice or project reference and a clear description of the issue. We aim to acknowledge complaints within 2 business days and explain the next step. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom and our telephone and WhatsApp number is +44 7828 704078."
     ]
   ],
   [

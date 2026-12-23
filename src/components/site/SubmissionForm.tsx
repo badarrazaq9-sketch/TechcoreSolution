@@ -31,7 +31,7 @@ export default function SubmissionForm({ kind }: { kind: Kind }) {
       event.currentTarget.reset();
     } catch (error) {
       setState("error");
-      setMessage(error instanceof Error ? `${error.message} Please email ${site.email} instead.` : `Please email ${site.email} instead.`);
+      setMessage(error instanceof Error ? `${error.message} Please call or WhatsApp ${site.phoneDisplay} instead.` : `Please call or WhatsApp ${site.phoneDisplay} instead.`);
     }
   }
 

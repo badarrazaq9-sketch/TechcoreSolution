@@ -53,7 +53,7 @@ const sections: [string, string[]][] = [
   [
     "8. How to request a refund",
     [
-      "Email hello@coretechsolution.site with the subject Refund request, your full name and company, invoice number, payment date, amount and currency, the service purchased, and the reason for the request. Attach or describe evidence of non-delivery or the defect where relevant. You may also call +44 7828 704078, but we may ask you to confirm the details by email so there is a clear record. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom."
+      "Use our contact form with the subject Refund request, your full name and company, invoice number, payment date, amount and currency, the service purchased, and the reason for the request. Attach or describe evidence of non-delivery or the defect where relevant. You may also call or WhatsApp +44 7828 704078, but we may ask you to confirm the details in writing so there is a clear record. Our address is 82a James Carter Road, Mildenhall, Suffolk IP28 7DE, United Kingdom."
     ]
   ],
   [

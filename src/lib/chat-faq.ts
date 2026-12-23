@@ -26,7 +26,7 @@ export const CHAT_FAQ: FaqEntry[] = [
   { topic: "policies", keywords: ["privacy", "terms", "policy", "policies", "gdpr", "cookie"], answer: "Our privacy policy, terms of service, refund policy, cancellation policy and other policies are linked in the footer of this website, so you can read exactly how we work before you start." },
   { topic: "location", keywords: ["where are you", "location", "based", "country", "usa", "uk", "london", "texas"], answer: "CoreTechSolution Ltd operates DezignLoop with a USA focus and TechCore Studio with a UK focus. We serve clients across the USA and UK, fully online, with calls and email updates at every step." },
   { topic: "meeting", keywords: ["meeting", "schedule", "book a call", "zoom", "appointment", "talk to someone", "speak to"], answer: "Of course. Fill the small form in this chat with your name, email, phone and a line about what you need, and our team will confirm your free call." },
-  { topic: "contact", keywords: ["contact", "email", "phone", "call", "talk to", "reach"], answer: "You can keep chatting here, use the contact form on this website, or fill the small form in this chat and our team will contact you." },
+  { topic: "contact", keywords: ["contact", "email", "phone", "call", "talk to", "reach"], answer: "You can keep chatting here, use the contact form on this website, or call or WhatsApp us on +44 7828 704078." },
   { topic: "thanks", keywords: ["thank", "thanks", "great", "perfect", "okay", "ok"], answer: "You are welcome. If you would like, leave your details in the small form in this chat and our team will follow up with next steps." },
 ];
 

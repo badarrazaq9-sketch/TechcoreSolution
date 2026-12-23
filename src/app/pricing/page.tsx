@@ -57,7 +57,7 @@ export default function Pricing() {
             payment to the original payment method and bank posting time are explained in our{" "}
             <Link href="/refund-policy">refund policy</Link>.
           </p>
-          <p>For billing questions, email hello@coretechsolution.site with your invoice number or call +44 7828 704078.</p>
+          <p>For billing questions, use our contact form with your invoice number or call or WhatsApp +44 7828 704078.</p>
         </div>
       </section>
 
