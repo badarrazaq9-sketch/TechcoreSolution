@@ -8,6 +8,8 @@ const nav = [
   ["Pricing", "/pricing"],
   ["About", "/about"],
   ["Contact", "/contact"],
+  ["Complaints", "/complaint"],
+  ["Refund", "/refund-request"],
 ];
 
 export function Header() {
@@ -24,9 +26,31 @@ export function Header() {
   );
 }
 
+export function SupportBar() {
+  return (
+    <div className="support-bar" aria-label="Customer support">
+      <span>Need help?</span>
+      <Link href="/contact">Contact us</Link>
+      <Link href="/complaint">Make a complaint</Link>
+      <Link href="/refund-request">Request a refund</Link>
+    </div>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="site-footer">
+      <div className="footer-help">
+        <div>
+          <h2>Need help with a project or payment?</h2>
+          <p>Contact us, make a complaint, or request a refund. Every message goes to our admin team.</p>
+        </div>
+        <div className="footer-help-actions">
+          <Link className="button" href="/contact">Contact us</Link>
+          <Link className="button secondary-light" href="/complaint">Make a complaint</Link>
+          <Link className="button secondary-light" href="/refund-request">Request a refund</Link>
+        </div>
+      </div>
       <div className="footer-grid">
         <div>
           <Image className="footer-logo" src="/logo-dark.svg" alt="CoreTechSolution Ltd" width={322} height={56} />
