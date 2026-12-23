@@ -10,3 +10,13 @@
 @media(max-width:560px){.process,.footer-grid,.contact-form{grid-template-columns:1fr}.site-header .button{display:none}.footer-base{display:grid}}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.support-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.25rem;padding:.55rem clamp(1rem,5vw,4rem);background:#083a36;color:#f7f3ea;font-size:.92rem}
+.support-bar span{font-weight:800;color:#e5c47c}
+.support-bar a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.support-bar a:hover{color:#e5c47c}
+.footer-help{max-width:1240px;margin:auto;padding:2.5rem clamp(1rem,5vw,4rem) 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem}
+.footer-help h2{font-family:var(--font-sans);font-size:1.15rem;color:#e5c47c;margin-bottom:.35rem}
+.footer-help p{color:#c8cec9;max-width:560px}
+.footer-help-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.button.secondary-light{background:transparent;color:#f7f3ea;border-color:#e5c47c}
+.button.secondary-light:hover{background:rgba(229,196,124,.15)}

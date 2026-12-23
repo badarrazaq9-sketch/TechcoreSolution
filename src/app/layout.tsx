@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { Footer, Header } from "@/components/site/SiteChrome";
+import { Footer, Header, SupportBar } from "@/components/site/SiteChrome";
+import ChatWidget from "@/components/site/ChatWidget";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -69,8 +70,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <Header />
+        <SupportBar />
         {children}
         <Footer />
+        <ChatWidget />
       </body>
     </html>
   );
