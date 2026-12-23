@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { MAX_PAYLOAD_BYTES, isAllowedOrigin, logBotTrap, payloadTooLarge } from "@/lib/security";
+import { saveSubmission } from "@/lib/submissions";
 
 const attempts = new Map<string, number[]>();
 const WINDOW_MS = 60 * 60 * 1000;
@@ -51,6 +52,19 @@ export async function POST(request: Request) {
   if (!enquiry.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email) || enquiry.message.length < 10 || !enquiry.consent) {
     return NextResponse.json({ error: "Please complete the required fields with a valid email and project details." }, { status: 400 });
   }
+
+  // Primary route: save to Supabase so the enquiry reaches the admin
+  // dashboard even while the hello@ mailbox is not receiving mail.
+  const saved = await saveSubmission({
+    type: "contact",
+    name: enquiry.name,
+    email: enquiry.email,
+    brand: "CoreTechSolution",
+    reference: enquiry.company,
+    message: enquiry.message,
+    details: { service: enquiry.service, company: enquiry.company },
+  });
+  if (saved) return NextResponse.json({ ok: true });
 
   const webhook = process.env.CONTACT_WEBHOOK_URL;
   const resendKey = process.env.RESEND_API_KEY;
