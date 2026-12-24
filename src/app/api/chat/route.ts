@@ -13,7 +13,7 @@ import {
   saveMessage,
   touchConversation,
 } from "@/lib/chat-store";
-import { sendChatLeadNotification, sendChatNotification } from "@/lib/ntfy";
+import { sendChatLeadNotification, sendChatNotification, sendChatStartedNotification } from "@/lib/ntfy";
 import { MAX_PAYLOAD_BYTES, clientIp, isAllowedOrigin, logBotTrap, payloadTooLarge } from "@/lib/security";
 import { saveSubmission } from "@/lib/submissions";
 
@@ -213,8 +213,11 @@ export async function POST(request: Request) {
 
   if (convo && saved) {
     await saveMessage(convo.id, "ai", reply);
-    // Privacy: ntfy carries brand + type + time only.
-    await sendChatNotification();
+    // Privacy: brand + type + time only. AI chat start pings at once
+    // (Muzammil 25 Dec); lead form pings as interested chat; ordinary
+    // follow-up messages do not re-ping.
+    if (firstMessage && !isLeadForm) await sendChatStartedNotification();
+    else if (isLeadForm) await sendChatLeadNotification();
   }
 
   return NextResponse.json({
