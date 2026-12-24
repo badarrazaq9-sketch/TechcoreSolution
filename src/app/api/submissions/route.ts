@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { MAX_PAYLOAD_BYTES, isAllowedOrigin, logBotTrap, payloadTooLarge } from "@/lib/security";
 import { saveSubmission } from "@/lib/submissions";
+import { pkTimeNow, sendNotifyAppAlert } from "@/lib/ntfy";
 
 // Complaint and refund form submissions. Saved to Supabase
 // (coretech_submissions) and visible only in the admin dashboard.
@@ -67,5 +68,10 @@ export async function POST(request: Request) {
   if (!saved) {
     return NextResponse.json({ error: "Online delivery is not available right now." }, { status: 503 });
   }
+  await sendNotifyAppAlert({
+    kind: type,
+    title: type === "complaint" ? "Complaint received — CoreTechSolution" : "Refund request — CoreTechSolution",
+    message: `${type === "complaint" ? "Complaint" : "Refund"} — ${pkTimeNow()} PKT. Open the dashboard to reply.`,
+  });
   return NextResponse.json({ ok: true });
 }

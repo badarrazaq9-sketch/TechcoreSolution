@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { MAX_PAYLOAD_BYTES, isAllowedOrigin, logBotTrap, payloadTooLarge } from "@/lib/security";
 import { saveSubmission } from "@/lib/submissions";
+import { pkTimeNow, sendNotifyAppAlert } from "@/lib/ntfy";
 
 const attempts = new Map<string, number[]>();
 const WINDOW_MS = 60 * 60 * 1000;
@@ -64,7 +65,10 @@ export async function POST(request: Request) {
     message: enquiry.message,
     details: { service: enquiry.service, company: enquiry.company },
   });
-  if (saved) return NextResponse.json({ ok: true });
+  if (saved) {
+    await sendNotifyAppAlert({ kind: "lead", title: "New lead — CoreTechSolution", message: `Contact — ${pkTimeNow()} PKT. Open the dashboard to reply.` });
+    return NextResponse.json({ ok: true });
+  }
 
   const webhook = process.env.CONTACT_WEBHOOK_URL;
   const resendKey = process.env.RESEND_API_KEY;
