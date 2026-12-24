@@ -12,11 +12,11 @@ function clean(value: unknown, max: number) {
 
 export async function POST(request: Request) {
   if (payloadTooLarge(request)) {
-    logBotTrap("contact", request, "oversized-payload");
+    await logBotTrap("contact", request, "oversized-payload");
     return NextResponse.json({ error: "Request too large." }, { status: 413 });
   }
   if (!isAllowedOrigin(request)) {
-    logBotTrap("contact", request, "bad-origin");
+    await logBotTrap("contact", request, "bad-origin");
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -29,13 +29,13 @@ export async function POST(request: Request) {
   try {
     const raw = await request.text();
     if (new TextEncoder().encode(raw).length > MAX_PAYLOAD_BYTES) {
-      logBotTrap("contact", request, "oversized-payload");
+      await logBotTrap("contact", request, "oversized-payload");
       return NextResponse.json({ error: "Request too large." }, { status: 413 });
     }
     body = JSON.parse(raw);
   } catch { return NextResponse.json({ error: "Invalid enquiry." }, { status: 400 }); }
   if (clean(body.website, 100)) {
-    logBotTrap("contact", request, "honeypot");
+    await logBotTrap("contact", request, "honeypot");
     return NextResponse.json({ ok: true });
   }
 

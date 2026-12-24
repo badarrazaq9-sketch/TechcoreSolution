@@ -5,27 +5,38 @@ import { geminiReply } from "@/lib/chat-gemini";
 import {
   allMessages,
   chatStorageConfigured,
+  claimLeadCreation,
   createConversation,
   findConversation,
   recentMessages,
+  releaseLeadClaim,
   saveMessage,
   touchConversation,
 } from "@/lib/chat-store";
-import { sendChatNotification } from "@/lib/ntfy";
+import { sendChatLeadNotification, sendChatNotification } from "@/lib/ntfy";
 import { MAX_PAYLOAD_BYTES, clientIp, isAllowedOrigin, logBotTrap, payloadTooLarge } from "@/lib/security";
 import { saveSubmission } from "@/lib/submissions";
 
 // Website chat for CoreTechSolution, same pattern as DezignLoop:
 // visitor messages save to Supabase (chat_conversations/chat_messages,
-// page_url marks them as CoreTech), replies come from Gemini free tier
-// when GEMINI_API_KEY is set, otherwise the saved answer bank.
+// brand='CoreTechSolution'), replies come from Gemini free tier when
+// GEMINI_API_KEY is set, otherwise the saved answer bank.
 // No upfront form; a small form appears only for serious intent.
+// mode='human' (team took over in the dashboard): the AI reply stops,
+// visitor messages still save, and human replies reach the visitor
+// through the widget poll (GET below).
+// Interest: serious intent marks interested=true; with an email on
+// file a contact lead is created once in coretech_submissions
+// (lead_created_at guards duplicates) plus an ntfy ping; without an
+// email the AI asks for one.
 // Honest failure: if storage is not configured, the visitor still gets
 // an answer but is told the message could not be saved (saved: false),
 // and the lead form only reports success when it really saved.
 const ACK =
   "Thanks for your message. Our team will reply here shortly. If you leave the page, we will follow up on your email.";
 const EMAIL_ASK = " By the way, what is your name, and what email should we use if we need to follow up?";
+const INTEREST_EMAIL_ASK =
+  " So our team can follow up with the right details, what email should we use? Please share your email here.";
 const FORM_ACK = "Thank you, your details are saved. Our team will contact you shortly to confirm the next step.";
 
 const attempts = new Map<string, number[]>();
@@ -43,11 +54,11 @@ function rateLimited(request: Request): boolean {
 
 export async function POST(request: Request) {
   if (payloadTooLarge(request)) {
-    logBotTrap("chat", request, "oversized-payload");
+    await logBotTrap("chat", request, "oversized-payload");
     return NextResponse.json({ error: "Request too large." }, { status: 413 });
   }
   if (!isAllowedOrigin(request)) {
-    logBotTrap("chat", request, "bad-origin");
+    await logBotTrap("chat", request, "bad-origin");
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
   if (rateLimited(request)) {
@@ -58,7 +69,7 @@ export async function POST(request: Request) {
   try {
     const raw = await request.text();
     if (new TextEncoder().encode(raw).length > MAX_PAYLOAD_BYTES) {
-      logBotTrap("chat", request, "oversized-payload");
+      await logBotTrap("chat", request, "oversized-payload");
       return NextResponse.json({ error: "Request too large." }, { status: 413 });
     }
     payload = JSON.parse(raw);
@@ -94,6 +105,7 @@ export async function POST(request: Request) {
       name: name || capturedName,
       email: email || capturedEmail,
       page: page || "https://coretechsolution.site",
+      interested: serious || isLeadForm,
     });
   }
   let saved = false;
@@ -104,10 +116,16 @@ export async function POST(request: Request) {
       await touchConversation(convo.id, {
         ...(!convo.email && capturedEmail ? { email: capturedEmail } : {}),
         ...(!convo.name && capturedName ? { name: capturedName } : {}),
+        ...(serious || isLeadForm ? { interested: true } : {}),
       });
       history = (await recentMessages(convo.id)).slice(1).reverse();
     }
   }
+
+  const effectiveName = convo?.name || name || capturedName;
+  const effectiveEmail = convo?.email || email || capturedEmail;
+  const interested = Boolean(convo?.interested || serious || isLeadForm);
+  const humanMode = convo?.mode === "human";
 
   // Lead form also lands in coretech_submissions so it shows in the
   // admin-only dashboard view alongside contact/complaint/refund.
@@ -120,7 +138,7 @@ export async function POST(request: Request) {
       brand: "CoreTechSolution",
       reference: "",
       message: body,
-      details: { source: "website chat", page },
+      details: { source: "website chat", page, ...(convo ? { conversation_id: convo.id } : {}) },
     });
     saved = saved || formSaved;
     if (!saved) {
@@ -129,9 +147,47 @@ export async function POST(request: Request) {
         { status: 503 },
       );
     }
+    // The form already created the lead; mark it so the interest path
+    // below never creates a second one for this conversation.
+    if (formSaved && convo && !convo.lead_created_at) {
+      await claimLeadCreation(convo.id);
+    }
   }
 
-  const hasEmail = Boolean(convo?.email || capturedEmail || email);
+  // Interest + email = one contact lead, exactly once. The claim flips
+  // lead_created_at first; if the insert fails the claim is released
+  // so a later message can retry instead of losing the lead.
+  if (!isLeadForm && convo && saved && interested && effectiveEmail && !convo.lead_created_at) {
+    const claimed = await claimLeadCreation(convo.id);
+    if (claimed) {
+      const visitorLines = [...history.filter((m) => m.sender === "visitor").map((m) => m.body), body];
+      const leadSaved = await saveSubmission({
+        type: "contact",
+        name: effectiveName || "Chat visitor",
+        email: effectiveEmail,
+        brand: "CoreTechSolution",
+        reference: "",
+        message: `Chat lead: ${visitorLines.join(" | ").slice(0, 1500)}`,
+        details: { source: "website chat", page, conversation_id: convo.id },
+      });
+      if (leadSaved) {
+        // Privacy: ntfy carries brand + type + time only.
+        await sendChatLeadNotification();
+      } else {
+        await releaseLeadClaim(convo.id);
+      }
+    }
+  }
+
+  // Human takeover: no AI reply. The visitor message is saved above,
+  // the team sees it in the dashboard, and their reply appears in the
+  // widget through the poll. Empty reply = widget shows nothing extra.
+  if (humanMode && !isLeadForm) {
+    if (convo && saved) await sendChatNotification();
+    return NextResponse.json({ token, reply: "", saved, mode: "human", showLeadForm: false });
+  }
+
+  const hasEmail = Boolean(effectiveEmail);
   const firstMessage = !history.some((m) => m.sender === "visitor");
   let reply: string;
   if (isLeadForm) {
@@ -144,6 +200,11 @@ export async function POST(request: Request) {
       : faq
         ? faq.answer + (!hasEmail && firstMessage ? EMAIL_ASK : "") + (serious ? FORM_OFFER : "")
         : ACK + (!hasEmail && firstMessage ? EMAIL_ASK : "");
+    // Interested but no email yet: the AI must ask for one so the lead
+    // can be created when the visitor shares it.
+    if (interested && !hasEmail && !/email/i.test(reply)) {
+      reply += INTEREST_EMAIL_ASK;
+    }
   }
 
   if (convo && saved) {
@@ -152,7 +213,13 @@ export async function POST(request: Request) {
     await sendChatNotification();
   }
 
-  return NextResponse.json({ token, reply, saved, showLeadForm: serious && !isLeadForm });
+  return NextResponse.json({
+    token,
+    reply,
+    saved,
+    mode: humanMode ? "human" : "ai",
+    showLeadForm: serious && !isLeadForm,
+  });
 }
 
 export async function GET(request: Request) {
@@ -160,5 +227,7 @@ export async function GET(request: Request) {
   if (!/^[A-Za-z0-9-]{16,64}$/.test(token)) return NextResponse.json({ messages: [] });
   const convo = await findConversation(token);
   if (!convo) return NextResponse.json({ messages: [] });
-  return NextResponse.json({ messages: await allMessages(convo.id) });
+  // Poll returns every sender (visitor/ai/human team replies), so a
+  // human reply from the dashboard shows up in the widget as-is.
+  return NextResponse.json({ messages: await allMessages(convo.id), mode: convo.mode || "ai" });
 }
