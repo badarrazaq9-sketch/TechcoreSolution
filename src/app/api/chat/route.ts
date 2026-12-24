@@ -36,7 +36,8 @@ const ACK =
   "Thanks for your message. Our team will reply here shortly. If you leave the page, we will follow up on your email.";
 const EMAIL_ASK = " By the way, what is your name, and what email should we use if we need to follow up?";
 const INTEREST_EMAIL_ASK =
-  " So our team can follow up with the right details, what email should we use? Please share your email here.";
+  " So our team can follow up with the right details, what email and phone number should we use? Please share them here.";
+const PHONE_ASK = " And what phone number is best if our team needs to call you about this?";
 const FORM_ACK = "Thank you, your details are saved. Our team will contact you shortly to confirm the next step.";
 
 const attempts = new Map<string, number[]>();
@@ -84,6 +85,7 @@ export async function POST(request: Request) {
   const page = String(payload.page || "").slice(0, 500);
 
   const capturedEmail = (body.match(/[^@\s]+@[^@\s]+\.[^@\s]+/) || [""])[0].replace(/[.,;]+$/, "");
+  const capturedPhone = ((body.match(/(?:phone|call|whatsapp|number)[^0-9+]{0,20}(\+?[0-9][0-9\s().-]{6,}[0-9])/) || body.match(/(\+\d[\d\s().-]{7,}\d)/) || [])[1] || '').trim().slice(0,40);
   const capturedName =
     (body.match(/my name is ([A-Za-z][A-Za-z' -]{0,60})/i) || [])[1]?.trim().replace(/[.,;]+$/, "") || "";
 
@@ -138,7 +140,7 @@ export async function POST(request: Request) {
       brand: "CoreTechSolution",
       reference: "",
       message: body,
-      details: { source: "website chat", page, ...(convo ? { conversation_id: convo.id } : {}) },
+      details: { source: "website chat", page, ...(convo ? { conversation_id: convo.id } : {}), ...(capturedPhone ? { phone: capturedPhone } : {}) },
     });
     saved = saved || formSaved;
     if (!saved) {
@@ -168,7 +170,7 @@ export async function POST(request: Request) {
         brand: "CoreTechSolution",
         reference: "",
         message: `Chat lead: ${visitorLines.join(" | ").slice(0, 1500)}`,
-        details: { source: "website chat", page, conversation_id: convo.id },
+        details: { source: "website chat", page, conversation_id: convo.id, ...(capturedPhone ? { phone: capturedPhone } : {}) },
       });
       if (leadSaved) {
         // Privacy: ntfy carries brand + type + time only.
@@ -204,6 +206,8 @@ export async function POST(request: Request) {
     // can be created when the visitor shares it.
     if (interested && !hasEmail && !/email/i.test(reply)) {
       reply += INTEREST_EMAIL_ASK;
+    } else if (interested && hasEmail && !capturedPhone && !/phone/i.test(reply)) {
+      reply += PHONE_ASK;
     }
   }
 
