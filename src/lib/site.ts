@@ -17,7 +17,7 @@ export const site = {
     countryCode: "GB",
   },
   description:
-    "CoreTechSolution Ltd plans, builds and supports practical websites, custom software and business automation with clear scope, written milestones and support after launch.",
+    "CoreTechSolution Ltd is a trading name of CORETECH SOLUTIONS LTD. We plan, build and support practical websites, custom software and business automation with clear scope, written milestones and support after launch.",
 };
 
 export const services = [

@@ -57,7 +57,7 @@ export function Footer() {
         <div className="footer-brand-col">
           <Image className="footer-logo" src="/logo-dark.svg" alt="CoreTechSolution Ltd" width={322} height={56} />
           <p>{site.description}</p>
-          <p className="footer-note">DezignLoop and TechCore Studio are brands of CORETECH SOLUTIONS LTD (company number 17242506), which operates <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> and <a href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">TechCore Studio</a>. Payments for DezignLoop and TechCore Studio projects are processed by CORETECH SOLUTIONS LTD, so your card or bank statement may show CORETECH SOLUTIONS LTD.</p>
+          <p className="footer-note">CoreTechSolution Ltd is a trading name of CORETECH SOLUTIONS LTD. DezignLoop and TechCore Studio are brands of CORETECH SOLUTIONS LTD (company number 17242506), which operates <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> and <a href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">TechCore Studio</a>. Payments for DezignLoop and TechCore Studio projects are processed by CORETECH SOLUTIONS LTD, so your card or bank statement may show CORETECH SOLUTIONS LTD.</p>
           <p>Registered office: {site.address.street}<br />{site.address.locality}, {site.address.region} {site.address.postcode}<br />{site.address.country}</p>
         </div>
         <div>
@@ -88,7 +88,7 @@ export function Footer() {
           <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
           <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay}</a>
           <a href={site.supportEmailHref}>{site.supportEmail}</a>
-          <p>Support hours: Monday to Friday, excluding United Kingdom public holidays. We aim to acknowledge messages within 2 business days.</p>
+          <p>Support hours: Monday to Friday, 9am to 6pm UK time, excluding United Kingdom public holidays. We aim to acknowledge messages within 2 business days.</p>
         </div>
       </div>
       <div className="footer-base">
