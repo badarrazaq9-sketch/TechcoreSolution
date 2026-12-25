@@ -23,6 +23,7 @@ export default function CompanyInformation() {
 
       <table className="table"><tbody>
         <tr><th>Legal name</th><td>{site.legalName}</td></tr>
+        <tr><th>Trading name</th><td>CoreTechSolution Ltd is a trading name of {site.legalName}.</td></tr>
         <tr><th>Company number</th><td>{site.companyNumber}</td></tr>
         <tr><th>Website</th><td>{site.url}</td></tr>
         <tr><th>Business model</th><td>Digital services sold by written proposal, statement of work or support plan. Prices, milestones, delivery dates and acceptance criteria are confirmed before payment is requested.</td></tr>
@@ -31,7 +32,7 @@ export default function CompanyInformation() {
         <tr><th>Registered office</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}</td></tr>
         <tr><th>Support email</th><td><a href={site.supportEmailHref}>{site.supportEmail}</a></td></tr>
         <tr><th>Telephone and WhatsApp</th><td><a href={site.phoneHref}>{site.phoneDisplay}</a> · <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a></td></tr>
-        <tr><th>Support hours</th><td>Monday to Friday, excluding United Kingdom public holidays. We aim to acknowledge sales, support, billing, cancellation and refund messages within 2 business days.</td></tr>
+        <tr><th>Support hours</th><td>Monday to Friday, 9am to 6pm UK time, excluding United Kingdom public holidays. We aim to acknowledge sales, support, billing, cancellation and refund messages within 2 business days.</td></tr>
         <tr><th>Company registration</th><td>{site.legalName}, registered in the United Kingdom, company number {site.companyNumber}.</td></tr>
       </tbody></table>
 

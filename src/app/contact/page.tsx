@@ -16,7 +16,7 @@ export default function Contact() {
         <p>
           Contact CoreTechSolution Ltd about a new website, software or automation project, an existing
           service, an invoice, cancellation or a refund. We aim to acknowledge messages within 2 business
-          days, Monday to Friday excluding United Kingdom public holidays.
+          days, Monday to Friday, 9am to 6pm UK time, excluding United Kingdom public holidays.
         </p>
       </PageIntro>
       <div className="contact-grid">
