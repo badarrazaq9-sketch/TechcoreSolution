@@ -1,12 +1,12 @@
-// Server-only storage for website form submissions (contact, complaint,
-// refund) in the shared Supabase project, table coretech_submissions.
+// Server-only storage for website form submissions (contact, questionnaire,
+// complaint, refund) in the shared Supabase project, table coretech_submissions.
 // The unified dashboard reads this table for the admin-only view.
 // Env (server-only, set in Vercel): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 // Returns false when storage is not configured or the insert fails, so
 // callers can answer honestly instead of showing a fake success.
 
 export interface Submission {
-  type: "contact" | "complaint" | "refund";
+  type: "contact" | "questionnaire" | "complaint" | "refund";
   name: string;
   email: string;
   brand: string;
