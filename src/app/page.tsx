@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { processSteps, services, site } from "@/lib/site";
+import { AiServices } from "@/components/site/AiServices";
 export default function Home(){
  return <main>
   <section className="hero">
@@ -7,7 +8,7 @@ export default function Home(){
     <p className="eyebrow">CoreTechSolution Ltd · United Kingdom</p>
     <h1>Practical software, clear scope, accountable delivery.</h1>
     <p className="lead">We help businesses plan, build and support websites, custom software and automation. Every project starts with written deliverables, milestones and acceptance criteria, so you know what you are buying before work begins.</p>
-    <div className="hero-actions"><Link className="button" href="/contact">Discuss your project</Link><Link className="button secondary" href="/pricing">How pricing works</Link></div>
+    <div className="hero-actions"><Link className="button" href="/contact">Get a free quote</Link><Link className="button secondary" href="/pricing">How pricing works</Link></div>
    </div>
    <aside className="hero-panel"><h2>Built for trust</h2><ul><li>Written proposal before payment</li><li>Milestone based delivery</li><li>Refund and cancellation terms published</li><li>Direct contact details on every page</li><li>Support route after launch</li></ul></aside>
   </section>
@@ -34,6 +35,7 @@ export default function Home(){
     </article>
    </div>
   </section>
+  <AiServices />
   <section className="band"><div className="section">
    <div className="section-head"><p className="eyebrow">Process</p><h2>From first call to supported launch</h2></div>
    <div className="process">{processSteps.map(([n,t,d])=><article key={n}><span className="number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div>

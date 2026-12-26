@@ -93,7 +93,7 @@ export default function Pricing() {
       <section className="notice" style={{ marginTop: "3rem" }}>
         <h2>Get a scoped estimate</h2>
         <p>Share the outcome, deadline, existing systems and budget range if known. We will tell you if discovery is needed before a reliable fixed quote.</p>
-        <p><Link className="button" href="/contact">Request an estimate</Link></p>
+        <p><Link className="button" href="/contact">Get a free quote</Link></p>
       </section>
     </main>
   );
