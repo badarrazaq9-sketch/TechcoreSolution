@@ -13,7 +13,7 @@ export default function Home(){
    <aside className="hero-panel"><h2>Built for trust</h2><ul><li>Written proposal before payment</li><li>Milestone based delivery</li><li><Link href="/refund-policy">Refund policy</Link> and <Link href="/cancellation-policy">cancellation policy</Link> published</li><li>Direct contact details on every page</li><li>Support route after launch</li></ul></aside>
   </section>
   <section className="section">
-   <div className="section-head"><p className="eyebrow">Services</p><h2>What we can build with you</h2><p className="lead">Focused services for businesses that need reliable digital systems without vague promises. See <Link href="/services">all CoreTechSolution services</Link> and <Link href="/pricing">how pricing works</Link>.</p></div>
+   <div className="section-head"><p className="eyebrow">Services</p><h2>What we can build with you</h2><p className="lead">Focused services for businesses that need reliable digital systems without vague promises. See <Link href="/services">all CoreTechSolution services</Link> and <Link href="/pricing">how pricing works</Link>. Not sure where to start? Answer our <Link href="/questionnaire">project questionnaire</Link> and we will reply with the right next step.</p></div>
    <div className="grid">{services.map((s,i)=><article className="card" key={s.slug}><span className="number">0{i+1}</span><h3>{s.title}</h3><p>{s.summary}</p><Link href={`/services/${s.slug}`}>Explore {s.title.toLowerCase()}</Link></article>)}</div>
   </section>
   <section className="section brands-section">

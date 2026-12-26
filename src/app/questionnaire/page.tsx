@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import QuestionnaireForm from "@/components/site/QuestionnaireForm";
 import { PageIntro } from "@/components/site/SiteChrome";
 import { resolveQuestionnaireServiceSlug } from "@/lib/questionnaire";
@@ -39,6 +40,8 @@ export default async function Questionnaire({
           <p><strong>Telephone and WhatsApp</strong><br /><a href={site.phoneHref}>{site.phoneDisplay}</a><br /><a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></p>
           <p><strong>Email</strong><br /><a href={site.supportEmailHref}>{site.supportEmail}</a></p>
           <p>Please do not send passwords, one time codes, full payment card details or confidential files through this form or WhatsApp.</p>
+          <h2>Helpful pages</h2>
+          <p>Compare <Link href="/services">our services</Link> and <Link href="/pricing">how pricing works</Link> before you start, read <Link href="/about">about CoreTechSolution</Link> and our <Link href="/company-information">company information</Link>, or use the <Link href="/contact">contact form</Link> for a general question. How we handle your answers is explained in our <Link href="/privacy-policy">privacy policy</Link>.</p>
         </aside>
         <QuestionnaireForm initialService={initialService} />
       </div>
