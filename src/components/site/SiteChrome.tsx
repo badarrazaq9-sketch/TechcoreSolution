@@ -67,6 +67,7 @@ export function Footer() {
           <Link href="/pricing">Pricing</Link>
           <Link href="/services">Services</Link>
           <Link href="/work">Work</Link>
+          <Link href="/portfolio">Portfolio</Link>
         </div>
         <div className="footer-support">
           <h2>Support</h2>
@@ -81,8 +82,10 @@ export function Footer() {
           <Link href="/cancellation-policy">Cancellation policy</Link>
           <Link href="/delivery-policy">Service delivery</Link>
           <Link href="/privacy-policy">Privacy policy</Link>
+          <Link href="/gdpr">GDPR</Link>
           <Link href="/terms-of-service">Terms of service</Link>
           <Link href="/cookie-policy">Cookie policy</Link>
+          <Link href="/licenses">Licenses</Link>
         </div>
         <div className="footer-contact">
           <h2>Contact</h2>
@@ -127,7 +130,7 @@ export function PolicyPage({ title, intro, sections }: { title: string; intro: s
           Related pages: <Link href="/company-information">Company information</Link> · <Link href="/pricing">Pricing</Link> ·{" "}
           <Link href="/delivery-policy">Service delivery</Link> · <Link href="/refund-policy">Refund policy</Link> ·{" "}
           <Link href="/cancellation-policy">Cancellation policy</Link> · <Link href="/terms-of-service">Terms of service</Link> ·{" "}
-          <Link href="/privacy-policy">Privacy policy</Link> · <Link href="/cookie-policy">Cookie policy</Link>
+          <Link href="/privacy-policy">Privacy policy</Link> · <Link href="/gdpr">GDPR</Link> · <Link href="/cookie-policy">Cookie policy</Link> · <Link href="/licenses">Licenses</Link> · <Link href="/portfolio">Portfolio</Link>
         </p>
       </section>
     </main>
