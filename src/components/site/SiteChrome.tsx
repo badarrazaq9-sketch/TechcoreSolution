@@ -71,6 +71,7 @@ export function Footer() {
         <div className="footer-support">
           <h2>Support</h2>
           <Link href="/contact">Contact us</Link>
+          <Link href="/questionnaire">Project questionnaire</Link>
           <Link href="/complaint">Make a complaint</Link>
           <Link href="/refund-request">Request a refund</Link>
         </div>
