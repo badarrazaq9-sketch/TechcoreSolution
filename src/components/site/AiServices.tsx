@@ -51,7 +51,7 @@ export function AiServices() {
             <h3>{s.title}</h3>
             <p>{s.text}</p>
             <a className="brand-link" href={s.href} target="_blank" rel="noopener noreferrer">
-              View service <span aria-hidden="true">→</span>
+              View {s.brand.split(" · ")[0]} {s.title} <span aria-hidden="true">→</span>
             </a>
           </article>
         ))}
