@@ -27,7 +27,7 @@ export default function CompanyInformation() {
         <tr><th>Company number</th><td>{site.companyNumber}</td></tr>
         <tr><th>Website</th><td>{site.url}</td></tr>
         <tr><th>Business model</th><td>Digital services sold by written proposal, statement of work or support plan. Prices, milestones, delivery dates and acceptance criteria are confirmed before payment is requested.</td></tr>
-        <tr><th>Services</th><td>Web development, custom software, AI and business automation, maintenance and support.</td></tr>
+        <tr><th>Services</th><td><Link href="/services/web-development">Web development</Link>, <Link href="/services/custom-software">custom software</Link>, <Link href="/services/ai-automation">AI and business automation</Link>, <Link href="/services/maintenance-support">maintenance and support</Link>. See <Link href="/services">all services</Link>.</td></tr>
         <tr><th>Delivery</th><td>Online delivery, such as a live website, software release, automation workflow, documentation, report or support activity. No physical shipping.</td></tr>
         <tr><th>Registered office</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}</td></tr>
         <tr><th>Support email</th><td><a href={site.supportEmailHref}>{site.supportEmail}</a></td></tr>
@@ -59,7 +59,7 @@ export default function CompanyInformation() {
         <p>
           Read our <Link href="/pricing">pricing</Link>, <Link href="/delivery-policy">service delivery policy</Link>,{" "}
           <Link href="/refund-policy">refund policy</Link>, <Link href="/cancellation-policy">cancellation policy</Link>,{" "}
-          <Link href="/terms-of-service">terms of service</Link> and <Link href="/privacy-policy">privacy policy</Link>.
+          <Link href="/terms-of-service">terms of service</Link> and <Link href="/privacy-policy">privacy policy</Link>. You can also <Link href="/contact">contact us</Link>, <Link href="/complaint">make a complaint</Link> or <Link href="/refund-request">request a refund</Link>. Our brands are <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> and <a href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">TechCore Studio</a>.
         </p>
       </section>
     </main>

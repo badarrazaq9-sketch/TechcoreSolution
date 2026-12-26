@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/site/ContactForm";
 import { PageIntro } from "@/components/site/SiteChrome";
+import Link from "next/link";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -30,6 +31,11 @@ export default function Contact() {
           <p><strong>Support:</strong> project reference, page or workflow, steps to reproduce the issue, expected result and actual result.</p>
           <p><strong>Billing, cancellation or refund:</strong> invoice number, payment date, amount, currency and the reason for your request. Use the subject Cancellation request or Refund request where relevant.</p>
           <p>Please do not send passwords, one time codes, full payment card details or confidential files through this form or WhatsApp.</p>
+          <h2>Helpful pages</h2>
+          <p>New project: compare <Link href="/services">our services</Link> and <Link href="/pricing">how pricing works</Link> first.</p>
+          <p>Existing project: use the <Link href="/complaint">complaint form</Link> or <Link href="/refund-request">refund request form</Link>, and read our <Link href="/refund-policy">refund policy</Link> and <Link href="/cancellation-policy">cancellation policy</Link>.</p>
+          <p>Company details: <Link href="/company-information">company information</Link> for CORETECH SOLUTIONS LTD.</p>
+          <p>Our brands: <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> for US businesses, including <a href="https://www.dezignloop.com/services/ai-chatbot-development" target="_blank" rel="noopener noreferrer">DezignLoop AI chatbot development</a>; <a href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">TechCore Studio</a> for UK businesses, including <a href="https://techcorestudio.com/services/ai-agent-development" target="_blank" rel="noopener noreferrer">TechCore Studio AI agent development</a>.</p>
         </aside>
         <ContactForm />
       </div>

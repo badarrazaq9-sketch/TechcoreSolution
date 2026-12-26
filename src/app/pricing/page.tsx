@@ -34,12 +34,12 @@ export default function Pricing() {
         <thead><tr><th>Service</th><th>Indicative range</th><th>Typical payment structure</th></tr></thead>
         <tbody>
           <tr><td>Discovery and scoping</td><td>£250 – £750 fixed fee</td><td>Payable in advance; credited against a larger project where stated in the proposal</td></tr>
-          <tr><td>Business website</td><td>£1,500 – £5,000</td><td>30% deposit to start, 40% at agreed mid milestone, 30% on launch</td></tr>
-          <tr><td>E-commerce website</td><td>£3,000 – £8,000</td><td>30% deposit, milestone payments, balance on launch</td></tr>
-          <tr><td>Custom software / web application</td><td>£5,000 – £25,000+ by stage</td><td>Stage-by-stage fixed prices, each stage invoiced before it begins</td></tr>
-          <tr><td>AI and business automation</td><td>£1,500 – £10,000</td><td>30% deposit, balance on tested delivery</td></tr>
+          <tr><td><Link href="/services/web-development">Business website</Link></td><td>£1,500 – £5,000</td><td>30% deposit to start, 40% at agreed mid milestone, 30% on launch</td></tr>
+          <tr><td><Link href="/services/web-development">E-commerce website</Link></td><td>£3,000 – £8,000</td><td>30% deposit, milestone payments, balance on launch</td></tr>
+          <tr><td><Link href="/services/custom-software">Custom software / web application</Link></td><td>£5,000 – £25,000+ by stage</td><td>Stage-by-stage fixed prices, each stage invoiced before it begins</td></tr>
+          <tr><td><Link href="/services/ai-automation">AI and business automation</Link></td><td>£1,500 – £10,000</td><td>30% deposit, balance on tested delivery</td></tr>
           <tr><td>SEO</td><td>£500 – £1,500 per month</td><td>Monthly in advance, no long lock-in; cancel with written notice</td></tr>
-          <tr><td>Maintenance and support</td><td>£99 – £499 per month</td><td>Monthly in advance; cancel with written notice</td></tr>
+          <tr><td><Link href="/services/maintenance-support">Maintenance and support</Link></td><td>£99 – £499 per month</td><td>Monthly in advance; cancel with written notice</td></tr>
         </tbody>
       </table>
 
@@ -86,14 +86,14 @@ export default function Pricing() {
             payment to the original payment method and bank posting time are explained in our{" "}
             <Link href="/refund-policy">refund policy</Link>.
           </p>
-          <p>For billing questions, email support@coretechsolution.site with your invoice number, use our contact form, or call or WhatsApp +44 7828 704078.</p>
+          <p>For billing questions, email support@coretechsolution.site with your invoice number, use our <Link href="/contact">contact form</Link>, or call or WhatsApp +44 7828 704078.</p>
         </div>
       </section>
 
       <section className="notice" style={{ marginTop: "3rem" }}>
         <h2>Get a scoped estimate</h2>
         <p>Share the outcome, deadline, existing systems and budget range if known. We will tell you if discovery is needed before a reliable fixed quote.</p>
-        <p><Link className="button" href="/contact">Get a free quote</Link></p>
+        <p><Link className="button" href="/contact">Get a free quote</Link></p><p style={{ marginTop: "1rem" }}>Not sure which service you need? Compare <Link href="/services">all CoreTechSolution services</Link>, including <Link href="/services/web-development">web development</Link>, <Link href="/services/custom-software">custom software</Link> and <Link href="/services/ai-automation">AI and business automation</Link>. Specialist AI work is also available from our brands: <a href="https://www.dezignloop.com/services/ai-chatbot-development" target="_blank" rel="noopener noreferrer">DezignLoop AI chatbot development</a> and <a href="https://techcorestudio.com/services/ai-agent-development" target="_blank" rel="noopener noreferrer">TechCore Studio AI agent development</a>.</p>
       </section>
     </main>
   );

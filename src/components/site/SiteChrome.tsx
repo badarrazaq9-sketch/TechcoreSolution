@@ -124,9 +124,9 @@ export function PolicyPage({ title, intro, sections }: { title: string; intro: s
         <p>Contact {site.legalName} (company number {site.companyNumber}) by email at <a href={site.supportEmailHref}>{site.supportEmail}</a>, through our <Link href="/contact">contact form</Link>, or call or WhatsApp <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a>. Our registered office is {site.address.street}, {site.address.locality}, {site.address.region} {site.address.postcode}, {site.address.country}. We aim to acknowledge policy, billing, cancellation and refund messages within 2 business days.</p>
         <p>
           Related pages: <Link href="/company-information">Company information</Link> · <Link href="/pricing">Pricing</Link> ·{" "}
-          <Link href="/delivery-policy">Service delivery</Link> · <Link href="/refund-policy">Refunds</Link> ·{" "}
-          <Link href="/cancellation-policy">Cancellation</Link> · <Link href="/terms-of-service">Terms</Link> ·{" "}
-          <Link href="/privacy-policy">Privacy</Link> · <Link href="/cookie-policy">Cookies</Link>
+          <Link href="/delivery-policy">Service delivery</Link> · <Link href="/refund-policy">Refund policy</Link> ·{" "}
+          <Link href="/cancellation-policy">Cancellation policy</Link> · <Link href="/terms-of-service">Terms of service</Link> ·{" "}
+          <Link href="/privacy-policy">Privacy policy</Link> · <Link href="/cookie-policy">Cookie policy</Link>
         </p>
       </section>
     </main>

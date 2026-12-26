@@ -27,6 +27,8 @@ export default function Complaint() {
           <p>Your complaint goes directly to company management and is reviewed privately.</p>
           <p><strong>Please include:</strong> the brand you dealt with, your project or invoice reference if you have one, what happened, and the outcome you are looking for.</p>
           <p>For billing questions see our <Link href="/refund-policy">refund policy</Link>. To request a refund, use the <Link href="/refund-request">refund request form</Link>.</p>
+          <p>Related pages: <Link href="/cancellation-policy">cancellation policy</Link>, <Link href="/delivery-policy">service delivery policy</Link>, <Link href="/terms-of-service">terms of service</Link>, <Link href="/pricing">pricing</Link> and <Link href="/company-information">company information</Link>. For general questions, use our <Link href="/contact">contact form</Link> instead.</p>
+          <p>Our brands: <a href="https://dezignloop.com" target="_blank" rel="noopener noreferrer">DezignLoop</a> and <a href="https://techcorestudio.com" target="_blank" rel="noopener noreferrer">TechCore Studio</a> are brands of CORETECH SOLUTIONS LTD, so complaints about either brand are handled here.</p>
           <p>Please do not send passwords, one time codes or full payment card details through this form.</p>
           <p><strong>Prefer WhatsApp?</strong><br /><a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">Message {site.phoneDisplay} on WhatsApp</a></p>
         </aside>
