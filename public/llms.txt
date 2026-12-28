@@ -1,0 +1,13 @@
+# CoreTechSolution
+
+> CoreTechSolution Ltd is a trading name of CORETECH SOLUTIONS LTD. We plan, build and support practical websites, custom software and business automation with clear scope, written milestones and support after launch.
+
+## Key pages
+- [Home](https://www.coretechsolution.site/)
+- [About](https://www.coretechsolution.site/about)
+- [Services](https://www.coretechsolution.site/services)
+- [Work](https://www.coretechsolution.site/work)
+- [Pricing](https://www.coretechsolution.site/pricing)
+- [Contact](https://www.coretechsolution.site/contact)
+- [Company information](https://www.coretechsolution.site/company-information)
+- [Sitemap](https://www.coretechsolution.site/sitemap.xml)
