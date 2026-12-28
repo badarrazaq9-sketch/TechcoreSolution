@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { Footer, Header, SupportBar } from "@/components/site/SiteChrome";
 import ChatWidget from "@/components/site/ChatWidget";
+import ClickHook from "@/components/ClickHook";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <ChatWidget />
+        <ClickHook />
       </body>
     </html>
   );
