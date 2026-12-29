@@ -11,3 +11,9 @@
 - [Contact](https://www.coretechsolution.site/contact)
 - [Company information](https://www.coretechsolution.site/company-information)
 - [Sitemap](https://www.coretechsolution.site/sitemap.xml)
+
+## Blog
+- [Blog](https://www.coretechsolution.site/blog)
+- [How Much Does Custom Software Cost? What Actually Drives the Quote](https://www.coretechsolution.site/blog/how-much-does-custom-software-cost)
+- [Custom CRM vs Off-the-Shelf CRM: Which One Fits Your Business?](https://www.coretechsolution.site/blog/custom-crm-vs-off-the-shelf-crm)
+- [AI Automation for Small Business: Where to Start Without the Hype](https://www.coretechsolution.site/blog/ai-automation-for-small-business-where-to-start)
