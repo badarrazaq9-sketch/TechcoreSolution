@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 const nav = [
   ["Services", "/services"],
   ["Work", "/work"],
+  ["Blog", "/blog"],
   ["Pricing", "/pricing"],
   ["About", "/about"],
   ["Contact", "/contact"],
@@ -68,6 +69,7 @@ export function Footer() {
           <Link href="/services">Services</Link>
           <Link href="/work">Work</Link>
           <Link href="/portfolio">Portfolio</Link>
+          <Link href="/blog">Blog</Link>
         </div>
         <div className="footer-support">
           <h2>Support</h2>
