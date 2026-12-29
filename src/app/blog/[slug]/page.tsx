@@ -73,7 +73,7 @@ export default async function BlogPostPage({
     "@type": "Article",
     headline: post.title,
     description: post.description,
-    image: `${site.url}${post.image}`,
+    image: post.image,
     datePublished: post.date,
     dateModified: post.date,
     author: { "@type": "Organization", name: site.legalName, url: site.url },

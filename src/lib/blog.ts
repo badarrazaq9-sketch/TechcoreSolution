@@ -1,5 +1,6 @@
 // BLOG RULE: A new blog post is ONLY a new entry in blogPosts below (article
-// content + hero image in public/blog-images/). Never add a navbar/header or
+// content + hero image URL on the Pexels CDN, credits in
+// public/blog-images/CREDITS.md). Never add a navbar/header or
 // footer to a blog page: the global layout (src/app/layout.tsx) already wraps
 // every page with exactly one Header, SupportBar and Footer, so the blog
 // automatically looks like the rest of the website. The /blog index, sitemap
@@ -38,7 +39,7 @@ export const blogPosts: BlogPost[] = [
     category: "Custom software",
     date: "2026-12-30",
     readingTime: "5 min read",
-    image: "/blog-images/custom-software-planning.jpg",
+    image: "https://images.pexels.com/photos/7688082/pexels-photo-7688082.jpeg?auto=compress&cs=tinysrgb&w=1600",
     imageAlt: "Two colleagues planning a software project together at a laptop",
     imageCredit: "Photo by Kindel Media on Pexels",
     takeaways: [
@@ -138,7 +139,7 @@ export const blogPosts: BlogPost[] = [
     category: "CRM",
     date: "2026-12-30",
     readingTime: "5 min read",
-    image: "/blog-images/custom-crm-team.jpg",
+    image: "https://images.pexels.com/photos/5453901/pexels-photo-5453901.jpeg?auto=compress&cs=tinysrgb&w=1600",
     imageAlt: "A business team reviewing customer information together on a computer screen",
     imageCredit: "Photo by Tima Miroshnichenko on Pexels",
     takeaways: [
@@ -242,7 +243,7 @@ export const blogPosts: BlogPost[] = [
     category: "AI automation",
     date: "2026-12-30",
     readingTime: "5 min read",
-    image: "/blog-images/ai-automation-documents.jpg",
+    image: "https://images.pexels.com/photos/7989234/pexels-photo-7989234.jpeg?auto=compress&cs=tinysrgb&w=1600",
     imageAlt: "Overhead view of laptops and documents on a desk during a working session",
     imageCredit: "Photo by Mikhail Nilov on Pexels",
     takeaways: [
