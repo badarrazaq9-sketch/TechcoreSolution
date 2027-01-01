@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { services, site } from "@/lib/site";
 
 const nav = [
   ["Services", "/services"],
@@ -62,13 +62,18 @@ export function Footer() {
           <p>Registered office: {site.address.street}<br />{site.address.locality}, {site.address.region} {site.address.postcode}<br />{site.address.country}</p>
         </div>
         <div>
+          <h2>Services</h2>
+          {services.map((service) => (
+            <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>
+          ))}
+          <Link href="/services"><strong>View all services</strong></Link>
+        </div>
+        <div>
           <h2>Company</h2>
           <Link href="/about">About</Link>
           <Link href="/company-information">Company information</Link>
           <Link href="/pricing">Pricing</Link>
-          <Link href="/services">Services</Link>
           <Link href="/work">Work</Link>
-          <Link href="/portfolio">Portfolio</Link>
           <Link href="/blog">Blog</Link>
         </div>
         <div className="footer-support">
@@ -77,6 +82,10 @@ export function Footer() {
           <Link href="/questionnaire">Project questionnaire</Link>
           <Link href="/complaint">Make a complaint</Link>
           <Link href="/refund-request">Request a refund</Link>
+          <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
+          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay}</a>
+          <a href={site.supportEmailHref}>{site.supportEmail}</a>
+          <p>Support hours: Monday to Friday, 9am to 6pm UK time.</p>
         </div>
         <div>
           <h2>Policies</h2>
@@ -88,13 +97,6 @@ export function Footer() {
           <Link href="/terms-of-service">Terms of service</Link>
           <Link href="/cookie-policy">Cookie policy</Link>
           <Link href="/licenses">Licenses</Link>
-        </div>
-        <div className="footer-contact">
-          <h2>Contact</h2>
-          <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
-          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay}</a>
-          <a href={site.supportEmailHref}>{site.supportEmail}</a>
-          <p>Support hours: Monday to Friday, 9am to 6pm UK time, excluding United Kingdom public holidays. We aim to acknowledge messages within 2 business days.</p>
         </div>
       </div>
       <div className="footer-base">

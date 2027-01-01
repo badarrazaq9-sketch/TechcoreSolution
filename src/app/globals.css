@@ -104,3 +104,41 @@
 .blog-back{margin-top:2rem;font-weight:800}
 .blog-back a{color:var(--teal)}
 @media(max-width:560px){.blog-hero-photo img{border-radius:20px;box-shadow:8px 8px 0 #e5d7b8}.blog-cta{box-shadow:8px 8px 0 #e5d7b8}.blog-cta-actions .button{flex:1}}
+
+/* Blog presentation as sales page (2027-01-01): homepage paper background,
+   serif heading style and section width; TOC, sliders, schedule form. */
+.blog-shell{max-width:1240px;padding:clamp(2rem,4vw,3.25rem) clamp(1rem,5vw,4rem)}
+.blog-article-head{max-width:920px}
+.blog-article-head h1,.blog-hero h1{font-size:clamp(2.35rem,4.6vw,4rem);letter-spacing:-.035em}
+.blog-head-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.5rem}
+.blog-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:3rem;align-items:start}
+.blog-toc{position:sticky;top:110px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.6rem;display:grid;gap:1rem}
+.blog-toc h2{font-size:1.35rem}
+.blog-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.65rem}
+.blog-toc a{font-weight:700;color:var(--teal);text-decoration:none}
+.blog-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+.blog-main{min-width:0}
+.blog-takeaways{max-width:none}
+.blog-body{max-width:900px}
+.blog-body section{scroll-margin-top:110px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(1.4rem,3vw,2.2rem)}
+.blog-sales{margin-top:4rem}
+.blog-sales-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between;margin-bottom:1.6rem}
+.blog-sales-head h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.blog-sales-note{color:var(--muted);max-width:640px;margin-top:.6rem}
+.blog-sales-note a{font-weight:800;color:var(--teal)}
+.blog-slider{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,360px);gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .25rem 1rem}
+.blog-slide{scroll-snap-align:start}
+.blog-slide.card{align-content:start}
+.blog-slide p{color:var(--muted)}
+.blog-price{font-family:var(--font-display),Georgia,serif;font-size:1.55rem;color:var(--teal)!important}
+.blog-slide-actions{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-top:auto}
+.blog-related{margin-top:4rem}
+.blog-schedule{margin-top:4rem;display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:start;scroll-margin-top:100px;background:#e9e1cf;border:1px solid var(--line);border-radius:28px;padding:clamp(1.6rem,4vw,2.8rem)}
+.blog-schedule-copy{display:grid;gap:1rem}
+.blog-schedule-copy h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.blog-schedule-copy a{font-weight:800;color:var(--teal)}
+/* Short professional footer */
+.footer-help{padding:1.4rem clamp(1rem,5vw,4rem)}
+.footer-grid{padding:2rem clamp(1rem,5vw,4rem) 1.6rem;grid-template-columns:1.5fr .85fr .75fr .95fr .85fr}
+@media(max-width:1000px){.blog-layout{grid-template-columns:1fr}.blog-toc{position:static}.blog-schedule{grid-template-columns:1fr}.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+@media(max-width:560px){.blog-slider{grid-auto-columns:minmax(250px,85vw)}.blog-head-actions .button{flex:1}.footer-grid{grid-template-columns:1fr 1fr}}

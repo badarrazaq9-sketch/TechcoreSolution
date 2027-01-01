@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { site } from "@/lib/site";
 
-export default function ContactForm() {
+export default function ContactForm({ submitLabel = "Send enquiry" }: { submitLabel?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
 
@@ -35,14 +35,16 @@ export default function ContactForm() {
       <label>Company<input name="company" autoComplete="organization" maxLength={120} /></label>
       <label>Service needed
         <select name="service" defaultValue="Web development">
-          <option>Web development</option><option>Custom software</option>
-          <option>AI and business automation</option><option>Maintenance and support</option><option>Other</option>
+          <option>Web development</option><option>E-commerce website</option><option>Custom software</option>
+          <option>AI and business automation</option><option>AI chatbot development</option><option>AI agent development</option>
+          <option>Answer engine optimisation (AEO/GEO)</option><option>SEO</option>
+          <option>Discovery and scoping</option><option>Maintenance and support</option><option>Other</option>
         </select>
       </label>
       <label className="wide">Project details<textarea name="message" required rows={7} maxLength={4000} placeholder="What are you trying to achieve, and when do you need it?" /></label>
       <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <label className="consent wide"><input name="consent" type="checkbox" required /> I agree that CoreTechSolution Ltd may use these details to reply to my enquiry.</label>
-      <button className="button wide" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Send enquiry"}</button>
+      <button className="button wide" disabled={state === "sending"}>{state === "sending" ? "Sending..." : submitLabel}</button>
       {message && <p className={`form-message ${state}`} role="status">{message}</p>}
     </form>
   );

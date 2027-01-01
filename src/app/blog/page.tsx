@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { blogPosts } from "@/lib/blog";
+import { BlogPricingSlider, BlogScheduleForm, BlogServicesSlider } from "@/components/site/BlogSalesSections";
 
 // BLOG RULE: This page is article listing only. The navbar/header and footer
 // come from the global layout (src/app/layout.tsx) automatically, exactly
@@ -72,24 +73,9 @@ export default function BlogIndexPage() {
         ))}
       </section>
 
-      <section className="blog-cta">
-        <div>
-          <h2>Have a project in mind?</h2>
-          <p>
-            Tell us the outcome you need and any deadline. We scope in writing
-            before asking for payment, and we will say plainly if a simpler
-            route fits better.
-          </p>
-        </div>
-        <div className="blog-cta-actions">
-          <Link className="button" href="/questionnaire">
-            Start the questionnaire
-          </Link>
-          <Link className="button secondary" href="/contact">
-            Contact us
-          </Link>
-        </div>
-      </section>
+      <BlogServicesSlider />
+      <BlogPricingSlider />
+      <BlogScheduleForm />
     </main>
   );
 }

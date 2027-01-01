@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, getBlogPost, relatedBlogPosts, type BlogSegment } from "@/lib/blog";
 import { site } from "@/lib/site";
+import { BlogPricingSlider, BlogScheduleForm, BlogServicesSlider } from "@/components/site/BlogSalesSections";
 
 // BLOG RULE: A new blog post is ONLY a new entry in src/lib/blog.ts (article
 // content + hero image). This template renders the article; the navbar/header
@@ -42,6 +43,10 @@ export async function generateMetadata({
       images: [post.image],
     },
   };
+}
+
+function headingId(heading: string) {
+  return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 function renderSegment(segment: BlogSegment, index: number) {
@@ -107,6 +112,10 @@ export default async function BlogPostPage({
             <span aria-hidden="true">·</span>
             <span>{post.readingTime}</span>
           </p>
+          <p className="blog-head-actions">
+            <Link className="button" href="#schedule-form">Get a quote</Link>
+            <Link className="button secondary" href="/services">Explore our services</Link>
+          </p>
         </header>
 
         <figure className="blog-hero-photo">
@@ -118,9 +127,21 @@ export default async function BlogPostPage({
             sizes="(max-width: 1100px) 100vw, 1060px"
             priority
           />
-          <figcaption>{post.imageCredit} (free Pexels licence).</figcaption>
         </figure>
 
+        <div className="blog-layout">
+        <nav className="blog-toc" aria-label="Contents">
+          <h2>Contents</h2>
+          <ol>
+            {post.sections.map((section) => (
+              <li key={section.heading}>
+                <a href={`#${headingId(section.heading)}`}>{section.heading}</a>
+              </li>
+            ))}
+          </ol>
+          <Link className="button button-small" href="#schedule-form">Get a quote</Link>
+        </nav>
+        <div className="blog-main">
         <aside className="blog-takeaways" aria-label="Key takeaways">
           <h2>Key takeaways</h2>
           <ul>
@@ -132,7 +153,7 @@ export default async function BlogPostPage({
 
         <div className="blog-body">
           {post.sections.map((section) => (
-            <section key={section.heading}>
+            <section key={section.heading} id={headingId(section.heading)}>
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph, i) => (
                 <p key={i}>{paragraph.map(renderSegment)}</p>
@@ -148,34 +169,21 @@ export default async function BlogPostPage({
           ))}
         </div>
 
-        <section className="blog-cta">
-          <div>
-            <h2>{post.cta.heading}</h2>
-            <p>{post.cta.text}</p>
-            <p className="blog-cta-note">
-              Support hours: Monday to Friday, 9am to 6pm UK time. Or email{" "}
-              <a href={site.supportEmailHref}>{site.supportEmail}</a>.
-            </p>
-          </div>
-          <div className="blog-cta-actions">
-            <Link className="button" href={post.cta.href}>
-              {post.cta.label}
-            </Link>
-            <Link className="button secondary" href="/services">
-              Explore our services
-            </Link>
-          </div>
-        </section>
+        </div>
+        </div>
       </article>
+
+      <BlogServicesSlider />
+      <BlogPricingSlider />
 
       <section className="blog-related" aria-label="Related articles">
         <div className="blog-related-head">
           <p className="eyebrow">Keep reading</p>
           <h2>Related guides</h2>
         </div>
-        <div className="blog-grid">
+        <div className="blog-slider">
           {related.map((item) => (
-            <article className="blog-card" key={item.slug}>
+            <article className="blog-card blog-slide" key={item.slug}>
               <Link href={`/blog/${item.slug}`} className="blog-card-media">
                 <Image
                   src={item.image}
@@ -206,6 +214,8 @@ export default async function BlogPostPage({
           <Link href="/blog">Back to all blog articles</Link>
         </p>
       </section>
+
+      <BlogScheduleForm />
     </main>
   );
 }
