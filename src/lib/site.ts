@@ -54,3 +54,14 @@ export const processSteps = [
   ["04", "Test and launch", "We test agreed journeys, content, forms, analytics and performance before go-live."],
   ["05", "Support", "After launch, support and improvements are handled under the agreed plan or a new written quote."],
 ];
+
+// Indicative ranges exactly as published on /pricing (existing prices only).
+export const pricingRanges = [
+  { service: "Discovery and scoping", price: "£250 – £750 fixed fee", structure: "Payable in advance; credited against a larger project where stated in the proposal", href: "" },
+  { service: "Business website", price: "£1,500 – £5,000", structure: "30% deposit to start, 40% at agreed mid milestone, 30% on launch", href: "/services/web-development" },
+  { service: "E-commerce website", price: "£3,000 – £8,000", structure: "30% deposit, milestone payments, balance on launch", href: "/services/web-development" },
+  { service: "Custom software / web application", price: "£5,000 – £25,000+ by stage", structure: "Stage-by-stage fixed prices, each stage invoiced before it begins", href: "/services/custom-software" },
+  { service: "AI and business automation", price: "£1,500 – £10,000", structure: "30% deposit, balance on tested delivery", href: "/services/ai-automation" },
+  { service: "SEO", price: "£500 – £1,500 per month", structure: "Monthly in advance, no long lock-in; cancel with written notice", href: "" },
+  { service: "Maintenance and support", price: "£99 – £499 per month", structure: "Monthly in advance; cancel with written notice", href: "/services/maintenance-support" },
+];
